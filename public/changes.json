@@ -1,6 +1,177 @@
 {
  "entries": [
   {
+   "at": "2026-12-03T02:12Z",
+   "added": [
+    {
+     "id": "18000",
+     "date": "2026-12-28",
+     "time": "19:00",
+     "title": "22 years sober – and still making noise",
+     "room": "Red 1"
+    },
+    {
+     "id": "18003",
+     "date": "2026-12-28",
+     "time": "21:30",
+     "title": "Kosha Dillz live: bars, beats and stories",
+     "room": "Orange 15"
+    },
+    {
+     "id": "18002",
+     "date": "2026-12-29",
+     "time": "12:45",
+     "title": "Keeping Kosha: making art when the room turns hostile",
+     "room": "Red 7"
+    },
+    {
+     "id": "18001",
+     "date": "2026-12-29",
+     "time": "15:15",
+     "title": "Find your flow: a rap and improv workshop",
+     "room": "Red 7"
+    }
+   ],
+   "removed": [],
+   "changed": [
+    {
+     "id": "17448",
+     "date": "2026-12-27",
+     "time": "10:15",
+     "title": "Jewish students, in their own words: campus, community and everything in between",
+     "room": "Red 5",
+     "changes": {
+      "presenters": [
+       [
+        "Levona Zarum",
+        "Ari Joseph",
+        "Sapira Zarum"
+       ],
+       [
+        "Ari Joseph",
+        "Sapira Zarum"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17732",
+     "date": "2026-12-27",
+     "time": "15:15",
+     "title": "Unity versus uniformity: Rabbi Uziel and Sephardi halacha",
+     "room": "Orange 11",
+     "changes": {
+      "presenters": [
+       [
+        "Shira Mirvis"
+       ],
+       [
+        "Shira Marli Mirvis"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17393",
+     "date": "2026-12-28",
+     "time": "15:15",
+     "title": "Halachic feminism and women's leadership in Orthodox communities",
+     "room": "Orange 15",
+     "changes": {
+      "presenters": [
+       [
+        "Shira Mirvis"
+       ],
+       [
+        "Shira Marli Mirvis"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17398",
+     "date": "2026-12-28",
+     "time": "15:15",
+     "title": "Holocaust Memorial Day 2027: no place for prejudice",
+     "room": "Red 7",
+     "changes": {
+      "presenters": [
+       [
+        "Olivia Marks-Woldman",
+        "Luke Levine",
+        "Avihud Tidhar",
+        "Karen Newman"
+       ],
+       [
+        "Olivia Marks-Woldman",
+        "Luke Levine",
+        "Karen Newman"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17779",
+     "date": "2026-12-28",
+     "time": "17:45",
+     "title": "Women’s Gallery live: rethinking Orthodox leadership",
+     "room": "Red 5",
+     "changes": {
+      "presenters": [
+       [
+        "Shira Mirvis",
+        "Joanne Greenaway"
+       ],
+       [
+        "Shira Marli Mirvis",
+        "Joanne Greenaway"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17241",
+     "date": "2026-12-29",
+     "time": "11:30",
+     "title": "Ask an academic",
+     "room": "Orange 10",
+     "changes": {
+      "presenters": [
+       [
+        "Sophie Bellamy",
+        "Esra Ozyurek",
+        "Astrid Schmetterling"
+       ],
+       [
+        "Sophie Bellamy",
+        "Eva Frojmovic",
+        "Keith Kahn-Harris",
+        "Esra Ozyurek",
+        "Astrid Schmetterling"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17392",
+     "date": "2026-12-29",
+     "time": "19:00",
+     "title": "Halacha and peace in the thought of Rabbi Messas",
+     "room": "Red 1",
+     "changes": {
+      "presenters": [
+       [
+        "Shira Mirvis"
+       ],
+       [
+        "Shira Marli Mirvis"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-01T21:01Z",
    "added": [
     {

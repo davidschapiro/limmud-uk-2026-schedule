@@ -1,6 +1,890 @@
 {
  "entries": [
   {
+   "at": "2026-12-04T04:14Z",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "id": "17335",
+     "date": "2026-12-25",
+     "time": "14:00",
+     "title": "Family Havdalah crafts",
+     "room": "Blue 32",
+     "changes": {
+      "presenters": [
+       [
+        "The Limmud Family Team"
+       ],
+       [
+        "Family Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17745",
+     "date": "2026-12-25",
+     "time": "14:00",
+     "title": "Welcome to Limmud! (1 of 2)",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17922",
+     "date": "2026-12-26",
+     "time": "08:45",
+     "title": "Shabbat Morning - Families' Service",
+     "room": "Blue 32",
+     "changes": {
+      "presenters": [
+       [
+        "The Limmud Family Team"
+       ],
+       [
+        "Family Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17205",
+     "date": "2026-12-26",
+     "time": "14:00",
+     "title": "A breath of fresh air",
+     "room": "Hotel Lobby",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17336",
+     "date": "2026-12-26",
+     "time": "15:15",
+     "title": "Family singalong",
+     "room": "Blue 32",
+     "changes": {
+      "presenters": [
+       [
+        "The Limmud Family Team"
+       ],
+       [
+        "Family Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17255",
+     "date": "2026-12-26",
+     "time": "16:30",
+     "title": "Board games",
+     "room": "Social Programming Kiosk (Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17496",
+     "date": "2026-12-26",
+     "time": "20:15",
+     "title": "Make a salad",
+     "room": "Red 7",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17470",
+     "date": "2026-12-27",
+     "time": "10:15",
+     "title": "Lake walk",
+     "room": "Social Programming Kiosk (Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17619",
+     "date": "2026-12-27",
+     "time": "10:15",
+     "title": "Sketch and stretch",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17378",
+     "date": "2026-12-27",
+     "time": "11:30",
+     "title": "Getting jiggy(saw puzzle) with it",
+     "room": "Social Programming Kiosk (Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17289",
+     "date": "2026-12-27",
+     "time": "12:45",
+     "title": "Crafts and conversations (1 of 2)",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17539",
+     "date": "2026-12-27",
+     "time": "14:00",
+     "title": "Open mic",
+     "room": "Red 8",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17912",
+     "date": "2026-12-27",
+     "time": "14:00",
+     "title": "Welcome to Limmud! (2 of 2)",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17206",
+     "date": "2026-12-27",
+     "time": "15:15",
+     "title": "A breath of fresh air",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17963",
+     "date": "2026-12-27",
+     "time": "15:15",
+     "title": "Noah's ark scavenger hunt",
+     "room": "Find the birds...",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17334",
+     "date": "2026-12-27",
+     "time": "16:30",
+     "title": "Family crafternoon: puppet storytelling",
+     "room": "Blue 32",
+     "changes": {
+      "presenters": [
+       [
+        "Alina Cohen",
+        "The Limmud Family Team"
+       ],
+       [
+        "Alina Cohen",
+        "Family Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17842",
+     "date": "2026-12-27",
+     "time": "16:30",
+     "title": "Noah Diamondstein in concert",
+     "room": "Orange 15",
+     "changes": {
+      "presenters": [
+       [
+        "Ayala Gottlieb Alter",
+        "Noah Diamondstein",
+        "James Charles",
+        "The Limmud House Band",
+        "Nathan Finkel",
+        "Dan Turek",
+        "Mark Claydon"
+       ],
+       [
+        "Ayala Gottlieb Alter",
+        "Noah Diamondstein",
+        "James Charles",
+        "House Band Limmud",
+        "Nathan Finkel",
+        "Dan Turek",
+        "Mark Claydon"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17493",
+     "date": "2026-12-27",
+     "time": "17:45",
+     "title": "Mahjong",
+     "room": "Red 4",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud",
+        "Persephone Tsebelis"
+       ],
+       [
+        "Participant Care Team Limmud",
+        "Persephone Tsebelis"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17466",
+     "date": "2026-12-27",
+     "time": "21:30",
+     "title": "Kumi Ori: the concert",
+     "room": "Orange 15",
+     "changes": {
+      "presenters": [
+       [
+        "Ayala Gottlieb Alter",
+        "Ariella Zeitlin",
+        "James Charles",
+        "The Limmud House Band",
+        "Nathan Finkel",
+        "Dan Turek",
+        "Mark Claydon"
+       ],
+       [
+        "Ayala Gottlieb Alter",
+        "Ariella Zeitlin",
+        "James Charles",
+        "House Band Limmud",
+        "Nathan Finkel",
+        "Dan Turek",
+        "Mark Claydon"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17627",
+     "date": "2026-12-27",
+     "time": "21:30",
+     "title": "Speed dating for all (age 20–34)",
+     "room": "Blue 34",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17207",
+     "date": "2026-12-28",
+     "time": "10:15",
+     "title": "A breath of fresh air",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17471",
+     "date": "2026-12-28",
+     "time": "11:30",
+     "title": "Laminate yourself!",
+     "room": "Social Programming Kiosk (Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17379",
+     "date": "2026-12-28",
+     "time": "12:45",
+     "title": "Getting crafty",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17746",
+     "date": "2026-12-28",
+     "time": "14:00",
+     "title": "Wellbeing coffee and chat",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17980",
+     "date": "2026-12-28",
+     "time": "14:00",
+     "title": "What will make us ill? The future of global health from four viewpoints",
+     "room": "Orange 13",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17799",
+     "date": "2026-12-28",
+     "time": "14:00",
+     "title": "Zine-making drop-in",
+     "room": "Social Programming Kiosk (Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17621",
+     "date": "2026-12-28",
+     "time": "15:15",
+     "title": "Sketch and stretch",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17333",
+     "date": "2026-12-28",
+     "time": "16:30",
+     "title": "Family chocolate tasting",
+     "room": "Blue 32",
+     "changes": {
+      "presenters": [
+       [
+        "The Limmud Family Team",
+        "Stephanie Saffer"
+       ],
+       [
+        "Family Team Limmud",
+        "Stephanie Saffer"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17734",
+     "date": "2026-12-28",
+     "time": "16:30",
+     "title": "Variant sudoku",
+     "room": "Purple 31",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud",
+        "Persephone Tsebelis"
+       ],
+       [
+        "Participant Care Team Limmud",
+        "Persephone Tsebelis"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17256",
+     "date": "2026-12-28",
+     "time": "17:45",
+     "title": "Book recommendations club",
+     "room": "Social Programming Kiosk (Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17368",
+     "date": "2026-12-28",
+     "time": "17:45",
+     "title": "From the heart concert",
+     "room": "Orange 15",
+     "changes": {
+      "presenters": [
+       [
+        "Ayala Gottlieb Alter",
+        "Abbie Strauss",
+        "James Charles",
+        "The Limmud House Band",
+        "Nathan Finkel",
+        "Dan Turek",
+        "Mark Claydon"
+       ],
+       [
+        "Ayala Gottlieb Alter",
+        "Abbie Strauss",
+        "James Charles",
+        "House Band Limmud",
+        "Nathan Finkel",
+        "Dan Turek",
+        "Mark Claydon"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17489",
+     "date": "2026-12-28",
+     "time": "20:15",
+     "title": "Log your Limmud lore",
+     "room": "Social Programming Kiosk (Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17464",
+     "date": "2026-12-28",
+     "time": "21:30",
+     "title": "Karaoke",
+     "room": "Red 7",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17964",
+     "date": "2026-12-29",
+     "time": "07:45",
+     "title": "X arks the spot",
+     "room": "Go and find out.",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17620",
+     "date": "2026-12-29",
+     "time": "10:15",
+     "title": "Sketch and stretch",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17324",
+     "date": "2026-12-29",
+     "time": "11:30",
+     "title": "Embroider someone else's socks",
+     "room": "Social Programming Kiosk (Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17475",
+     "date": "2026-12-29",
+     "time": "11:30",
+     "title": "Learn to jam with the Limmud House Band",
+     "room": "Red 7",
+     "changes": {
+      "presenters": [
+       [
+        "Ayala Gottlieb Alter",
+        "James Charles",
+        "The Limmud House Band",
+        "Nathan Finkel",
+        "Dan Turek",
+        "Mark Claydon"
+       ],
+       [
+        "Ayala Gottlieb Alter",
+        "James Charles",
+        "House Band Limmud",
+        "Nathan Finkel",
+        "Dan Turek",
+        "Mark Claydon"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17259",
+     "date": "2026-12-29",
+     "time": "12:45",
+     "title": "Bridge and kalooki",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17290",
+     "date": "2026-12-29",
+     "time": "14:00",
+     "title": "Crafts and conversations (2 of 2)",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17204",
+     "date": "2026-12-29",
+     "time": "15:15",
+     "title": "A breath of fresh air",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17982",
+     "date": "2026-12-29",
+     "time": "15:15",
+     "title": "Knit and Knatter",
+     "room": "Social Programming Kiosk (Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17293",
+     "date": "2026-12-29",
+     "time": "16:30",
+     "title": "Cryptic crossword corner",
+     "room": "Bar",
+     "changes": {
+      "presenters": [
+       [
+        "Nicole Jacobus",
+        "Social Programming Limmud"
+       ],
+       [
+        "Nicole Jacobus",
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17337",
+     "date": "2026-12-29",
+     "time": "16:30",
+     "title": "Family stroll",
+     "room": "Hotel Lobby",
+     "changes": {
+      "presenters": [
+       [
+        "The Limmud Family Team",
+        "Stephanie Saffer"
+       ],
+       [
+        "Family Team Limmud",
+        "Stephanie Saffer"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17628",
+     "date": "2026-12-29",
+     "time": "16:30",
+     "title": "Speed dating for all (age 35+)",
+     "room": "Red 8",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17717",
+     "date": "2026-12-29",
+     "time": "19:00",
+     "title": "Traitors",
+     "room": "Red 8",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17968",
+     "date": "2026-12-29",
+     "time": "20:15",
+     "title": "The Gala",
+     "room": "Orange 15",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Limmud"
+       ],
+       [
+        "Social Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17402",
+     "date": "2026-12-29",
+     "time": "22:45",
+     "title": "House Band hootenanny",
+     "room": "Bar",
+     "changes": {
+      "presenters": [
+       [
+        "Ayala Gottlieb Alter",
+        "James Charles",
+        "The Limmud House Band",
+        "Nathan Finkel",
+        "Dan Turek",
+        "Mark Claydon"
+       ],
+       [
+        "Ayala Gottlieb Alter",
+        "James Charles",
+        "House Band Limmud",
+        "Nathan Finkel",
+        "Dan Turek",
+        "Mark Claydon"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17282",
+     "date": "2026-12-30",
+     "time": "10:15",
+     "title": "Coffee morning",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Limmud"
+       ],
+       [
+        "Participant Care Team Limmud"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-03T02:12Z",
    "added": [
     {

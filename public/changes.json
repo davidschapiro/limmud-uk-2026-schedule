@@ -1,6 +1,141 @@
 {
  "entries": [
   {
+   "at": "2026-12-05T11:54Z",
+   "added": [
+    {
+     "id": "18004",
+     "date": "2026-12-27",
+     "time": "19:00",
+     "title": "The importance of witnessing what’s happening on the ground in Israel and Palestine",
+     "room": "Red 8"
+    }
+   ],
+   "removed": [
+    {
+     "id": "17367",
+     "date": "2026-12-29",
+     "time": "17:45",
+     "title": "From testimony to novel: writing a Holocaust survivor’s story",
+     "room": "Orange 12",
+     "presenters": [
+      "Yishai Simansky"
+     ]
+    }
+   ],
+   "changed": [
+    {
+     "id": "17843",
+     "date": "2026-12-27",
+     "time": "17:45",
+     "title": "So, what kind of Zionist are you?",
+     "room": "Orange 13",
+     "changes": {
+      "presenters": [
+       [
+        "Amit Georgi",
+        "Adina Fagelston",
+        "Eliana Pushett",
+        "Sam Robinson",
+        "Andres Tassara",
+        "Vadim Blumin",
+        "Yishai Simansky",
+        "Omer Zonenshine",
+        "Eden Berman",
+        "Ayana Maor Haver"
+       ],
+       [
+        "Amit Georgi",
+        "Adina Fagelston",
+        "Eliana Pushett",
+        "Sam Robinson",
+        "Andres Tassara",
+        "Vadim Blumin",
+        "Omer Zonenshine",
+        "Eden Berman"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17327",
+     "date": "2026-12-28",
+     "time": "10:15",
+     "title": "Ever wondered what happens behind the scenes when someone makes aliyah?",
+     "room": "Red 4",
+     "changes": {
+      "date": [
+       "2026-12-30",
+       "2026-12-28"
+      ],
+      "time": [
+       "11:30",
+       "10:15"
+      ],
+      "room": [
+       "Blue 34",
+       "Red 4"
+      ],
+      "presenters": [
+       [
+        "Yishai Simansky",
+        "Ayana Maor Haver"
+       ],
+       [
+        "Ayana Maor Haver"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17460",
+     "date": "2026-12-29",
+     "time": "11:30",
+     "title": "Jumpstarting hope in Gaza: can water and energy solutions save lives now and rebuild trust?",
+     "room": "Orange 15",
+     "changes": {
+      "room": [
+       "Red 3",
+       "Orange 15"
+      ]
+     }
+    },
+    {
+     "id": "17841",
+     "date": "2026-12-29",
+     "time": "19:00",
+     "title": "Pints of knowledge with the Jewish Agency",
+     "room": "Red 9",
+     "changes": {
+      "presenters": [
+       [
+        "Amit Georgi",
+        "Adina Fagelston",
+        "Eliana Pushett",
+        "Sam Robinson",
+        "Andres Tassara",
+        "Vadim Blumin",
+        "Yishai Simansky",
+        "Omer Zonenshine",
+        "Eden Berman",
+        "Ayana Maor Haver"
+       ],
+       [
+        "Amit Georgi",
+        "Adina Fagelston",
+        "Eliana Pushett",
+        "Sam Robinson",
+        "Andres Tassara",
+        "Vadim Blumin",
+        "Omer Zonenshine",
+        "Eden Berman"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-04T04:14Z",
    "added": [],
    "removed": [],

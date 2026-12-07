@@ -1,6 +1,167 @@
 {
  "entries": [
   {
+   "at": "2026-12-07T13:19Z",
+   "added": [
+    {
+     "id": "17525",
+     "date": "2026-12-26",
+     "time": "19:00",
+     "title": "The Limmud Night Run",
+     "room": "Hotel Lobby"
+    }
+   ],
+   "removed": [
+    {
+     "id": "17419",
+     "date": "2026-12-27",
+     "time": "15:15",
+     "title": "Impact evaluation 101 for trustees and charity leaders",
+     "room": "Red 2",
+     "presenters": [
+      "Natalie Grazin"
+     ]
+    },
+    {
+     "id": "17472",
+     "date": "2026-12-29",
+     "time": "19:00",
+     "title": "Leadership on the line: honestly, how are we doing with leading the tiny, precious entity that is Anglo-Jewry?",
+     "room": "Orange 12",
+     "presenters": [
+      "Natalie Grazin"
+     ]
+    }
+   ],
+   "changed": [
+    {
+     "id": "17954",
+     "date": "2026-12-26",
+     "time": "17:30",
+     "title": "Communal Havdalah",
+     "room": "Orange 15",
+     "changes": {
+      "presenters": [
+       [
+        "Shabbat Team Limmud"
+       ],
+       [
+        "Shabbat Team Limmud",
+        "Yahala Lachmish"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17583",
+     "date": "2026-12-27",
+     "time": "12:45",
+     "title": "Reading the results: what Jewish and Palestinian citizens of Israel told us",
+     "room": "Orange 15",
+     "changes": {
+      "title": [
+       "Reading the results: what Israeli and Palestinian voters told us",
+       "Reading the results: what Jewish and Palestinian citizens of Israel told us"
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17591",
+     "date": "2026-12-27",
+     "time": "19:00",
+     "title": "After the votes: Trump, the Middle East, Israel and the road ahead",
+     "room": "Orange 15",
+     "changes": {
+      "presenters": [
+       [
+        "Dahlia Scheindlin",
+        "Gilad E. Troy",
+        "Benny Morris"
+       ],
+       [
+        "Dahlia Scheindlin",
+        "Gilad E. Troy",
+        "Benny Morris",
+        "Eylon Levy"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17698",
+     "date": "2026-12-27",
+     "time": "20:15",
+     "title": "Through her eyes: life as a young Palestinian woman in the West Bank",
+     "room": "Red 1",
+     "changes": {
+      "room": [
+       "Orange 11",
+       "Red 1"
+      ]
+     }
+    },
+    {
+     "id": "17258",
+     "date": "2026-12-28",
+     "time": "10:15",
+     "title": "Breathwork with live music",
+     "room": "Red 7",
+     "changes": {
+      "room": [
+       "Orange 11",
+       "Red 7"
+      ]
+     }
+    },
+    {
+     "id": "18009",
+     "date": "2026-12-28",
+     "time": "10:15",
+     "title": "Desert Island Discs, live at Limmud: Eylon Levy",
+     "room": "Red 1",
+     "changes": {
+      "presenters": [
+       [
+        "Natalie Grazin",
+        "12217"
+       ],
+       [
+        "Natalie Grazin",
+        "Eylon Levy"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17653",
+     "date": "2026-12-28",
+     "time": "14:00",
+     "title": "The Gaza genocide allegation and how to counter it",
+     "room": "Orange 14",
+     "changes": {
+      "room": [
+       "Yellow 24",
+       "Orange 14"
+      ]
+     }
+    },
+    {
+     "id": "17779",
+     "date": "2026-12-28",
+     "time": "17:45",
+     "title": "Women’s Gallery live: rethinking Orthodox leadership",
+     "room": "Orange 14",
+     "changes": {
+      "room": [
+       "Red 5",
+       "Orange 14"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-06T11:51Z",
    "added": [
     {

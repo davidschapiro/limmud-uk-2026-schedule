@@ -1,6 +1,141 @@
 {
  "entries": [
   {
+   "at": "2026-12-08T14:22Z",
+   "added": [
+    {
+     "id": "18010",
+     "date": "2026-12-27",
+     "time": "11:30",
+     "title": "Asymmetric information warfare",
+     "room": "Orange 15"
+    },
+    {
+     "id": "18011",
+     "date": "2026-12-28",
+     "time": "12:45",
+     "title": "The UK and Israel: a relationship at a crossroads",
+     "room": "Orange 14"
+    }
+   ],
+   "removed": [],
+   "changed": [
+    {
+     "id": "17853",
+     "date": "2026-12-27",
+     "time": "09:00",
+     "title": "Darchei shalom: balancing personal religious observance and relationship with others · Limmud's Beit Midrash (1 of 4)",
+     "room": "Red 9",
+     "changes": {
+      "title": [
+       "Darkhei shalom: balancing personal religious observance and relationship with others · Limmud's Beit Midrash (1 of 4)",
+       "Darchei shalom: balancing personal religious observance and relationship with others · Limmud's Beit Midrash (1 of 4)"
+      ]
+     }
+    },
+    {
+     "id": "17695",
+     "date": "2026-12-27",
+     "time": "19:00",
+     "title": "Therapy that speaks our language: culturally competent psychedelic care for Jews",
+     "room": "Red 2",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17850",
+     "date": "2026-12-28",
+     "time": "09:00",
+     "title": "Darchei shalom: balancing personal religious observance and relationship with others · Limmud's Beit Midrash (2 of 4)",
+     "room": "Red 8",
+     "changes": {
+      "title": [
+       "Darkhei shalom: balancing personal religious observance and relationship with others · Limmud's Beit Midrash (2 of 4)",
+       "Darchei shalom: balancing personal religious observance and relationship with others · Limmud's Beit Midrash (2 of 4)"
+      ]
+     }
+    },
+    {
+     "id": "18009",
+     "date": "2026-12-28",
+     "time": "10:15",
+     "title": "Desert Island Discs, live at Limmud: Eylon Levy",
+     "room": "Red 1",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17679",
+     "date": "2026-12-28",
+     "time": "14:00",
+     "title": "The space between",
+     "room": "Red 5",
+     "changes": {
+      "date": [
+       "2026-12-27",
+       "2026-12-28"
+      ],
+      "time": [
+       "15:15",
+       "14:00"
+      ],
+      "room": [
+       "Red 7",
+       "Red 5"
+      ]
+     }
+    },
+    {
+     "id": "17779",
+     "date": "2026-12-28",
+     "time": "17:45",
+     "title": "Women’s Gallery live: rethinking Orthodox leadership",
+     "room": "Orange 14",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17851",
+     "date": "2026-12-29",
+     "time": "09:00",
+     "title": "Darchei shalom: balancing personal religious observance and relationship with others · Limmud's Beit Midrash (3 of 4)",
+     "room": "Red 9",
+     "changes": {
+      "title": [
+       "Darkhei shalom: balancing personal religious observance and relationship with others · Limmud's Beit Midrash (3 of 4)",
+       "Darchei shalom: balancing personal religious observance and relationship with others · Limmud's Beit Midrash (3 of 4)"
+      ]
+     }
+    },
+    {
+     "id": "17431",
+     "date": "2026-12-29",
+     "time": "20:15",
+     "title": "Is anyone here a doctor? My conference abstract is over the word limit!",
+     "room": "Red 2",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17297",
+     "date": "2026-12-29",
+     "time": "21:30",
+     "title": "Darchei shalom – ways of peace: the path to building community",
+     "room": "Red 4",
+     "changes": {
+      "title": [
+       "Darkhei shalom – ways of peace: the path to building community",
+       "Darchei shalom – ways of peace: the path to building community"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-07T13:19Z",
    "added": [
     {

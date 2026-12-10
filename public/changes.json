@@ -1,6 +1,23 @@
 {
  "entries": [
   {
+   "at": "2026-12-10T18:06Z",
+   "added": [],
+   "removed": [
+    {
+     "id": "17988",
+     "date": "2026-12-25",
+     "time": "16:00",
+     "title": "Kabbalat Shabbat - Families' Service",
+     "room": "Blue 32",
+     "presenters": [
+      "Shabbat Team Limmud"
+     ]
+    }
+   ],
+   "changed": []
+  },
+  {
    "at": "2026-12-09T16:38Z",
    "added": [],
    "removed": [],

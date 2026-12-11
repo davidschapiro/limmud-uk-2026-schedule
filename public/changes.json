@@ -1,6 +1,150 @@
 {
  "entries": [
   {
+   "at": "2026-12-11T19:30Z",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "id": "17994",
+     "date": "2026-12-26",
+     "time": "17:00",
+     "title": "Ma'ariv - Egalitarian Service",
+     "room": "Orange 12",
+     "changes": {
+      "title": [
+       "Shabbat Evening - Egalitarian Service",
+       "Ma'ariv - Egalitarian Service"
+      ]
+     }
+    },
+    {
+     "id": "17995",
+     "date": "2026-12-26",
+     "time": "17:00",
+     "title": "Ma'ariv - Orthodox Service",
+     "room": "Orange 14",
+     "changes": {
+      "title": [
+       "Shabbat Evening - Orthodox Service",
+       "Ma'ariv - Orthodox Service"
+      ]
+     }
+    },
+    {
+     "id": "17996",
+     "date": "2026-12-26",
+     "time": "17:00",
+     "title": "Ma'ariv - Progressive Service",
+     "room": "Red 1",
+     "changes": {
+      "title": [
+       "Shabbat Evening - Progressive Service",
+       "Ma'ariv - Progressive Service"
+      ]
+     }
+    },
+    {
+     "id": "17930",
+     "date": "2026-12-27",
+     "time": "15:15",
+     "title": "Israel in the headlines: what’s the bigger story?",
+     "room": "Orange 12",
+     "changes": {
+      "presenters": [
+       [
+        "Daniel Schwammenthal"
+       ],
+       [
+        "Benjamin Ellis",
+        "Daniel Schwammenthal"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17610",
+     "date": "2026-12-29",
+     "time": "09:00",
+     "title": "Shared future, uncertain times: Jewish–Arab partnership after the elections",
+     "room": "Red 8",
+     "changes": {
+      "presenters": [
+       [
+        "Khalid Ghanayim",
+        "Lilach Nofar Weiss"
+       ],
+       [
+        "Khalid Ghanayim",
+        "Lilach Nofar Weiss",
+        "Sophie Hasenson"
+       ]
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17417",
+     "date": "2026-12-29",
+     "time": "15:15",
+     "title": "I disagree. Now what?",
+     "room": "Red 3",
+     "changes": {
+      "presenters": [
+       [
+        "Claire Straus",
+        "Maurice Markham"
+       ],
+       [
+        "Claire Straus",
+        "Janine Shalev",
+        "Maurice Markham"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17884",
+     "date": "2026-12-29",
+     "time": "21:30",
+     "title": "Dolly – a universal hero of our times",
+     "room": "Yellow 21",
+     "changes": {
+      "time": [
+       "20:15",
+       "21:30"
+      ]
+     }
+    },
+    {
+     "id": "17869",
+     "date": "2026-12-30",
+     "time": "10:15",
+     "title": "An ABC of High Holy Days liturgy",
+     "room": "Red 1",
+     "changes": {
+      "room": [
+       "Yellow 24",
+       "Red 1"
+      ]
+     }
+    },
+    {
+     "id": "17237",
+     "date": "2026-12-30",
+     "time": "11:30",
+     "title": "Artists: Cecile Elstein and Beatrice Lyssey",
+     "room": "Red 7",
+     "changes": {
+      "room": [
+       "Yellow 24",
+       "Red 7"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-10T18:06Z",
    "added": [],
    "removed": [

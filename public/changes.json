@@ -1,6 +1,190 @@
 {
  "entries": [
   {
+   "at": "2026-12-14T19:09Z",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "id": "17985",
+     "date": "2026-12-25",
+     "time": "15:30",
+     "title": "Friday Mincha - Egalitarian Service",
+     "room": "Orange 12",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17986",
+     "date": "2026-12-25",
+     "time": "15:30",
+     "title": "Friday Mincha - Orthodox Service",
+     "room": "Orange 14",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17987",
+     "date": "2026-12-25",
+     "time": "16:00",
+     "title": "Kabbalat Shabbat - Egalitarian Service",
+     "room": "Orange 12",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17989",
+     "date": "2026-12-25",
+     "time": "16:00",
+     "title": "Kabbalat Shabbat - Humanistic Service",
+     "room": "Yellow 21",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17990",
+     "date": "2026-12-25",
+     "time": "16:00",
+     "title": "Kabbalat Shabbat - Orthodox Service",
+     "room": "Orange 14",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17991",
+     "date": "2026-12-25",
+     "time": "16:00",
+     "title": "Kabbalat Shabbat - Progressive Service",
+     "room": "Red 1",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17997",
+     "date": "2026-12-26",
+     "time": "08:45",
+     "title": "Shabbat Morning - Egalitarian Service",
+     "room": "Orange 12",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17998",
+     "date": "2026-12-26",
+     "time": "08:45",
+     "title": "Shabbat Morning - Orthodox Service",
+     "room": "Orange 14",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17999",
+     "date": "2026-12-26",
+     "time": "08:45",
+     "title": "Shabbat Morning - Progressive Service",
+     "room": "Red 1",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17992",
+     "date": "2026-12-26",
+     "time": "15:15",
+     "title": "Shabbat Mincha - Egalitarian Service",
+     "room": "Orange 12",
+     "changes": {
+      "title": [
+       "Shabbat Afternoon - Egalitarian Service",
+       "Shabbat Mincha - Egalitarian Service"
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17993",
+     "date": "2026-12-26",
+     "time": "15:15",
+     "title": "Shabbat Mincha - Orthodox Service",
+     "room": "Orange 14",
+     "changes": {
+      "title": [
+       "Shabbat Afternoon - Orthodox Service",
+       "Shabbat Mincha - Orthodox Service"
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17608",
+     "date": "2026-12-26",
+     "time": "15:45",
+     "title": "Seudah Shlishit",
+     "room": "Red 9",
+     "changes": {
+      "title": [
+       "Seuda Shlishit",
+       "Seudah Shlishit"
+      ]
+     }
+    },
+    {
+     "id": "17994",
+     "date": "2026-12-26",
+     "time": "17:00",
+     "title": "Ma'ariv - Egalitarian Service",
+     "room": "Orange 12",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17995",
+     "date": "2026-12-26",
+     "time": "17:00",
+     "title": "Ma'ariv - Orthodox Service",
+     "room": "Orange 14",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17240",
+     "date": "2026-12-28",
+     "time": "09:00",
+     "title": "Ask a Palestinian and an Israeli",
+     "room": "Orange 13",
+     "changes": {
+      "title": [
+       "Ask a Palestinian",
+       "Ask a Palestinian and an Israeli"
+      ]
+     }
+    },
+    {
+     "id": "17635",
+     "date": "2026-12-30",
+     "time": "10:15",
+     "title": "Standing on the edge: navigating synagogue anxiety",
+     "room": "Blue 32",
+     "changes": {
+      "room": [
+       "Blue 34",
+       "Blue 32"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-11T19:30Z",
    "added": [],
    "removed": [],

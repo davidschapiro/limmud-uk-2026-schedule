@@ -1,6 +1,184 @@
 {
  "entries": [
   {
+   "at": "2026-12-15T23:03Z",
+   "added": [
+    {
+     "id": "18013",
+     "date": "2026-12-27",
+     "time": "15:15",
+     "title": "Knit and Knatter",
+     "room": "Social Programming Kiosk (Bar)"
+    },
+    {
+     "id": "18014",
+     "date": "2026-12-28",
+     "time": "12:45",
+     "title": "From finance to art, special needs education to the West End: turning bold ideas into communal action",
+     "room": "Orange 10"
+    },
+    {
+     "id": "18012",
+     "date": "2026-12-28",
+     "time": "15:15",
+     "title": "Knit and Knatter",
+     "room": "Social Programming Kiosk (Bar)"
+    },
+    {
+     "id": "18015",
+     "date": "2026-12-28",
+     "time": "15:15",
+     "title": "Letters, Light & Love: bringing 2,800 years of Jewish history to the stage",
+     "room": "Orange 11"
+    },
+    {
+     "id": "17561",
+     "date": "2026-12-29",
+     "time": "16:30",
+     "title": "Queer eye for the rabbi",
+     "room": "Red 1"
+    }
+   ],
+   "removed": [
+    {
+     "id": "17308",
+     "date": "2026-12-26",
+     "time": "14:00",
+     "title": "What do we say about the dead when the living are still arguing?",
+     "room": "Red 1",
+     "presenters": [
+      "Delphine Horvilleur"
+     ]
+    },
+    {
+     "id": "17307",
+     "date": "2026-12-27",
+     "time": "15:15",
+     "title": "Who gets to decide what Jewish words mean?",
+     "room": "Orange 10",
+     "presenters": [
+      "Delphine Horvilleur"
+     ]
+    }
+   ],
+   "changed": [
+    {
+     "id": "17996",
+     "date": "2026-12-26",
+     "time": "17:00",
+     "title": "Ma'ariv - Progressive Service",
+     "room": "Red 1",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "18005",
+     "date": "2026-12-27",
+     "time": "12:45",
+     "title": "The Jewish big bang: what changed everything?",
+     "room": "Yellow 24",
+     "changes": {
+      "presenters": [
+       [
+        "Robin Moss",
+        "Josh Dubell",
+        "Nirit Harel",
+        "Nadine Batchelor-Hunt",
+        "Daniel Schwammenthal"
+       ],
+       [
+        "Robin Moss",
+        "Josh Dubell",
+        "Niki Forman",
+        "Nadine Batchelor-Hunt",
+        "Daniel Schwammenthal"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17875",
+     "date": "2026-12-27",
+     "time": "17:45",
+     "title": "Desert Island Discs, live at Limmud: with a mystery guest",
+     "room": "Red 1",
+     "changes": {
+      "title": [
+       "Desert Island Discs, live at Limmud: Delphine Horvilleur",
+       "Desert Island Discs, live at Limmud: with a mystery guest"
+      ],
+      "presenters": [
+       [
+        "Natalie Grazin",
+        "Delphine Horvilleur"
+       ],
+       [
+        "Natalie Grazin"
+       ]
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17932",
+     "date": "2026-12-28",
+     "time": "11:30",
+     "title": "The Bell Review: from recommendations to reality",
+     "room": "Red 5",
+     "changes": {
+      "presenters": [
+       [
+        "Jonathan Frisher"
+       ],
+       [
+        "Noah Katz",
+        "Jonathan Frisher"
+       ]
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17931",
+     "date": "2026-12-28",
+     "time": "15:15",
+     "title": "From the Bell Review to real change: young people in politics",
+     "room": "Red 3",
+     "changes": {
+      "presenters": [
+       [
+        "Jonathan Frisher"
+       ],
+       [
+        "Eli Gaventa",
+        "Jonathan Frisher"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17982",
+     "date": "2026-12-29",
+     "time": "15:15",
+     "title": "Knit and Knatter",
+     "room": "Social Programming Kiosk (Bar)",
+     "changes": {
+      "presenters": [
+       [
+        "Social Programming Team Limmud"
+       ],
+       [
+        "Social Programming Team Limmud",
+        "Melanie Kelly"
+       ]
+      ],
+      "desc": true
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-14T19:09Z",
    "added": [],
    "removed": [],

@@ -1,6 +1,55 @@
 {
  "entries": [
   {
+   "at": "2026-12-21T10:30Z",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "id": "17892",
+     "date": "2026-12-27",
+     "time": "11:30",
+     "title": "From fringe to force: the new far right in Europe and the UK",
+     "room": "Red 1",
+     "changes": {
+      "presenters": [
+       [
+        "Teona Dalakishvili",
+        "Leon Saltiel",
+        "Alina Bricman",
+        "Amos Schonfield"
+       ],
+       [
+        "Teona Dalakishvili",
+        "Leon Saltiel",
+        "Nina Morris-Evans",
+        "Alina Bricman",
+        "Amos Schonfield"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17740",
+     "date": "2026-12-28",
+     "time": "10:15",
+     "title": "Vengeance is not a strategy",
+     "room": "Red 3",
+     "changes": {
+      "presenters": [
+       [
+        "Yonatan Zeigen"
+       ],
+       [
+        "Josh Dubell",
+        "Yonatan Zeigen"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-18T09:32Z",
    "added": [],
    "removed": [

@@ -1,6 +1,217 @@
 {
  "entries": [
   {
+   "at": "2026-12-22T10:09Z",
+   "added": [
+    {
+     "id": "18016",
+     "date": "2026-12-29",
+     "time": "17:45",
+     "title": "A stranger in a new land",
+     "room": "Orange 13"
+    }
+   ],
+   "removed": [
+    {
+     "id": "17876",
+     "date": "2026-12-26",
+     "time": "15:15",
+     "title": "Esther: explored",
+     "room": "Red 2",
+     "presenters": [
+      "Emily Carp"
+     ]
+    },
+    {
+     "id": "17692",
+     "date": "2026-12-29",
+     "time": "20:15",
+     "title": "The session of the damned",
+     "room": "Red 1",
+     "presenters": [
+      "Keith Kahn-Harris"
+     ]
+    }
+   ],
+   "changed": [
+    {
+     "id": "17892",
+     "date": "2026-12-27",
+     "time": "11:30",
+     "title": "From fringe to force: the new far right in Europe and the UK",
+     "room": "Red 1",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17361",
+     "date": "2026-12-27",
+     "time": "11:30",
+     "title": "From grief to political awakening",
+     "room": "Orange 13",
+     "changes": {
+      "presenters": [
+       [
+        "Yonatan Zeigen"
+       ],
+       [
+        "Niki Forman",
+        "Yonatan Zeigen"
+       ]
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17929",
+     "date": "2026-12-27",
+     "time": "17:45",
+     "title": "Israel and America: an alliance under pressure",
+     "room": "Red 1",
+     "changes": {
+      "room": [
+       "Orange 14",
+       "Red 1"
+      ]
+     }
+    },
+    {
+     "id": "17751",
+     "date": "2026-12-28",
+     "time": "09:00",
+     "title": "Baking rainbow challot: LGBTQIA+ Jewish identity across communities",
+     "room": "Purple 31",
+     "changes": {
+      "title": [
+       "What can a challah tell us about Jewish life across different countries and communities?",
+       "Baking rainbow challot: LGBTQIA+ Jewish identity across communities"
+      ]
+     }
+    },
+    {
+     "id": "17740",
+     "date": "2026-12-28",
+     "time": "10:15",
+     "title": "Vengeance is not a strategy",
+     "room": "Red 3",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17840",
+     "date": "2026-12-28",
+     "time": "12:45",
+     "title": "Listening to each other across the Israel divide",
+     "room": "Blue 34",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "17875",
+     "date": "2026-12-28",
+     "time": "17:45",
+     "title": "Desert Island Discs, live at Limmud: Adam Wagner",
+     "room": "Red 2",
+     "changes": {
+      "date": [
+       "2026-12-27",
+       "2026-12-28"
+      ],
+      "room": [
+       "Red 1",
+       "Red 2"
+      ],
+      "title": [
+       "Desert Island Discs, live at Limmud: with a mystery guest",
+       "Desert Island Discs, live at Limmud: Adam Wagner"
+      ],
+      "presenters": [
+       [
+        "Natalie Grazin"
+       ],
+       [
+        "Natalie Grazin",
+        "Adam Wagner"
+       ]
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17202",
+     "date": "2026-12-29",
+     "time": "11:30",
+     "title": "A rabbinic view of human rights and hope in Israel",
+     "room": "Red 5",
+     "changes": {
+      "desc": true
+     }
+    },
+    {
+     "id": "18007",
+     "date": "2026-12-29",
+     "time": "11:30",
+     "title": "Too dangerous to print? The cartoons that made history and the ones they buried",
+     "room": "Red 3",
+     "changes": {
+      "title": [
+       "Churchill in cartoons",
+       "Too dangerous to print? The cartoons that made history and the ones they buried"
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "18008",
+     "date": "2026-12-29",
+     "time": "17:45",
+     "title": "Drawn to the Promised Land",
+     "room": "Red 1",
+     "changes": {
+      "room": [
+       "Orange 12",
+       "Red 1"
+      ]
+     }
+    },
+    {
+     "id": "17408",
+     "date": "2026-12-29",
+     "time": "17:45",
+     "title": "How to innovate – Glaswegian style!",
+     "room": "Orange 11",
+     "changes": {
+      "presenters": [
+       [
+        "Paul Ginsberg"
+       ],
+       [
+        "Paul Ginsberg",
+        "Sydney Switzer"
+       ]
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17935",
+     "date": "2026-12-29",
+     "time": "17:45",
+     "title": "Zionism in the age of anti-Zionist mania",
+     "room": "Orange 12",
+     "changes": {
+      "room": [
+       "Red 1",
+       "Orange 12"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-21T10:30Z",
    "added": [],
    "removed": [],

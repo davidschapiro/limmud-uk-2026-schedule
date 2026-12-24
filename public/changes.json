@@ -1,6 +1,59 @@
 {
  "entries": [
   {
+   "at": "2026-12-24T10:17Z",
+   "added": [
+    {
+     "id": "18017",
+     "date": "2026-12-28",
+     "time": "16:30",
+     "title": "Making Limmud Festival more affordable",
+     "room": "Red 5"
+    },
+    {
+     "id": "18018",
+     "date": "2026-12-29",
+     "time": "19:00",
+     "title": "Making Limmud Festival more affordable",
+     "room": "Orange 10"
+    }
+   ],
+   "removed": [
+    {
+     "id": "17482",
+     "date": "2026-12-27",
+     "time": "09:00",
+     "title": "Liberal Zionism – it's an oxymoron, right?",
+     "room": "Red 2",
+     "presenters": [
+      "Joe Millis"
+     ]
+    }
+   ],
+   "changed": [
+    {
+     "id": "17734",
+     "date": "2026-12-28",
+     "time": "16:30",
+     "title": "Variant sudoku",
+     "room": "Purple 31",
+     "changes": {
+      "presenters": [
+       [
+        "Participant Care Team Limmud",
+        "Persephone Tsebelis"
+       ],
+       [
+        "Participant Care Team Limmud",
+        "Persephone Tsebelis",
+        "Nina Peleg"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-23T09:56Z",
    "added": [],
    "removed": [],

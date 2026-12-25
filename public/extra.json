@@ -470,5 +470,190 @@
    "url": "https://events.limmud.org/limmud-festival-2026/programme/",
    "desc": "Weekday Shacharit (07:45, 60 min), Progressive minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
   }
- ]
+ ],
+ "map": {
+  "_note": "Hilton map from Limmud's Guidebook app (25 Dec 2026). Marker = pixel position of each room's label on map.png.",
+  "image": "/map.png",
+  "w": 1344,
+  "h": 950,
+  "rooms": {
+   "Red 1": [
+    68,
+    322
+   ],
+   "Red 2": [
+    186,
+    336
+   ],
+   "Red 3": [
+    186,
+    282
+   ],
+   "Red 4": [
+    186,
+    224
+   ],
+   "Red 5": [
+    186,
+    168
+   ],
+   "Red 6": [
+    186,
+    112
+   ],
+   "Red 7": [
+    338,
+    105
+   ],
+   "Red 8": [
+    328,
+    196
+   ],
+   "Red 9": [
+    328,
+    332
+   ],
+   "Orange 10": [
+    430,
+    376
+   ],
+   "Orange 11": [
+    430,
+    322
+   ],
+   "Orange 12": [
+    430,
+    268
+   ],
+   "Orange 13": [
+    563,
+    277
+   ],
+   "Orange 14": [
+    563,
+    358
+   ],
+   "Orange 15": [
+    695,
+    318
+   ],
+   "Yellow 21": [
+    806,
+    474
+   ],
+   "Yellow 22": [
+    871,
+    474
+   ],
+   "Yellow 23": [
+    898,
+    228
+   ],
+   "Yellow 24": [
+    997,
+    228
+   ],
+   "Play Zone": [
+    897,
+    278
+   ],
+   "Blue 32": [
+    832,
+    563
+   ],
+   "Blue 33": [
+    717,
+    483
+   ],
+   "Blue 34": [
+    664,
+    483
+   ],
+   "Families Lounge": [
+    838,
+    603
+   ],
+   "Green 25": [
+    993,
+    505
+   ],
+   "Green 26": [
+    1022,
+    474
+   ],
+   "Green 27": [
+    1055,
+    443
+   ],
+   "Green 28": [
+    1090,
+    416
+   ],
+   "Crèche": [
+    1098,
+    500
+   ],
+   "Purple 29": [
+    1178,
+    569
+   ],
+   "Purple 30": [
+    1178,
+    707
+   ],
+   "Purple 31": [
+    1027,
+    830
+   ],
+   "Turq 16": [
+    1276,
+    187
+   ],
+   "Turq 17": [
+    1266,
+    123
+   ],
+   "Turq 18": [
+    1266,
+    92
+   ],
+   "Turq 19": [
+    1174,
+    112
+   ],
+   "Turq 20": [
+    1170,
+    178
+   ],
+   "Bar": [
+    315,
+    512
+   ],
+   "Social Programming Hub": [
+    257,
+    478
+   ],
+   "Wellbeing Hub": [
+    305,
+    585
+   ],
+   "Lobby": [
+    430,
+    477
+   ],
+   "Helpdesk": [
+    430,
+    420
+   ],
+   "Presenter Helpdesk": [
+    801,
+    358
+   ]
+  },
+  "aliases": {
+   "Social Programming Kiosk (Bar)": "Social Programming Hub",
+   "Wellbeing Hub (Behind the Bar)": "Wellbeing Hub",
+   "Hotel Lobby": "Lobby"
+  }
+ }
 }

@@ -200,6 +200,18 @@ dialog::backdrop { background: rgb(10 12 20 / .45); }
 .ios-steps svg { vertical-align: -3px; }
 .pill { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 0 8px; white-space: nowrap; line-height: 1.6; }
 .pill.new { background: var(--accent); color: var(--bg); }
+.roombtn { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.roombtn:hover { color: var(--accent); }
+.mapbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 8px; }
+.mapwrap { overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; max-height: 72vh; -webkit-overflow-scrolling: touch; }
+.mapinner { position: relative; width: 100%; }
+.mapinner.zoom { width: 240%; }
+.mapinner img { display: block; width: 100%; height: auto; }
+.pin { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 4px solid #2f3fa8; box-shadow: 0 0 0 4px rgb(255 255 255 / .85), 0 0 18px rgb(47 63 168 / .6); pointer-events: none; animation: pinpulse 1.6s ease-in-out infinite; }
+.pinlabel { position: absolute; transform: translate(-50%, calc(-100% - 30px)); background: #161c2e; color: #fff; padding: 3px 9px; border-radius: 7px; font-weight: 600; font-size: 13px; white-space: nowrap; pointer-events: none; }
+@keyframes pinpulse { 50% { transform: scale(1.18); } }
+.roomchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.roomchips .chipbtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 .pill.tef { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
 .card.tef { background: color-mix(in srgb, var(--surface) 88%, var(--accent-soft)); }
 .pill.moved { background: var(--gold-soft); color: var(--ink); border: 1px solid var(--gold); }
@@ -596,7 +608,7 @@ function cardHTML(s, opts = {}) {
     <h3 dir="auto"><a href="${esc(s.url)}" target="_blank" rel="noopener">${hi(s.title, state.q)}</a></h3>
     <button class="star" type="button" data-star="${s.id}" aria-pressed="${f}" aria-label="${f ? "Remove from" : "Add to"} favourites: ${esc(s.title)}">${starSvg}</button>
     ${opts.note ? `<p class="chgnote">${esc(opts.note)}</p>` : ""}
-    <div class="meta">${pills.has(s.id) ? `<span class="pill ${pills.get(s.id).kind}">${esc(pills.get(s.id).text)}</span>` : ""}${s.kind === "tefillah" ? '<span class="pill tef">Tefillah</span>' : ""}${when}${!opts.showWhen && s._dur !== 60 ? `<span class="when">until ${hhmm(s._start + s._dur)}</span>` : ""}<span class="room"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</span>${pres}${goingHTML(s.id)}<a class="gcal" href="${gcalUrl(s)}" target="_blank" rel="noopener" title="Opens Google Calendar with this session filled in">+ Google Calendar</a></div>
+    <div class="meta">${pills.has(s.id) ? `<span class="pill ${pills.get(s.id).kind}">${esc(pills.get(s.id).text)}</span>` : ""}${s.kind === "tefillah" ? '<span class="pill tef">Tefillah</span>' : ""}${when}${!opts.showWhen && s._dur !== 60 ? `<span class="when">until ${hhmm(s._start + s._dur)}</span>` : ""}${pinFor(s.room) ? `<button class="room roombtn" type="button" data-room="${esc(s.room)}" title="Show ${esc(s.room)} on the map"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</button>` : `<span class="room"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</span>`}${pres}${goingHTML(s.id)}<a class="gcal" href="${gcalUrl(s)}" target="_blank" rel="noopener" title="Opens Google Calendar with this session filled in">+ Google Calendar</a></div>
     <p class="desc" dir="auto">${hi(s.desc, state.q)}</p>
   </article>`;
 }
@@ -650,6 +662,7 @@ function renderTabs() {
   html += `<button class="tab sep" role="tab" type="button" data-view="mine" aria-selected="${state.view === "mine" && !state.q}"><b>My Limmud</b><small class="favct">${nStar} starred</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="whatsnew" aria-selected="${state.view === "whatsnew" && !state.q}"><b>What's new</b><small>${unseen ? `<span class="newct">${unseen} update${unseen === 1 ? "" : "s"}</span>` : "changes"}</small></button>`;
   if (me) html += `<button class="tab" role="tab" type="button" data-view="friends" aria-selected="${state.view === "friends" && !state.q}"><b>Friends</b><small>${friends.length} sharing</small></button>`;
+  html += `<button class="tab" role="tab" type="button" data-view="map" aria-selected="${(state.view === "map" || state.view.startsWith("map-")) && !state.q}"><b>Map</b><small>rooms</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="tefillah" aria-selected="${state.view === "tefillah" && !state.q}"><b>Tefillah</b><small>services</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="presenters" aria-selected="${state.view === "presenters" && !state.q}"><b>Presenters</b><small>${Object.keys(P).length}</small></button>`;
   $("tabs").innerHTML = html;
@@ -665,6 +678,7 @@ function render() {
   if (state.view === "mine") { renderMine(m); if (alert) m.insertAdjacentHTML("afterbegin", alert); return; }
   if (state.view === "friends") { renderFriends(m); if (alert) m.insertAdjacentHTML("afterbegin", alert); return; }
   if (state.view === "presenters") return renderPresenters(m);
+  if (state.view === "map" || state.view.startsWith("map-")) return renderMap(m);
   if (state.view === "tefillah") {
     const list = DATA.sessions.filter(s => s.kind === "tefillah");
     m.innerHTML = alert + `<div class="viewhead"><div><h2>Tefillah</h2><p>Services from Limmud's Guidebook app. Weekday rooms: Orthodox Yellow 21 · Egalitarian Orange 12 (Red 2 on Wednesday) · Progressive Red 5. Weekday Mincha is Orthodox and Egalitarian only. For the full list of Shabbat services, see the Shabbat Handbook.</p></div></div>
@@ -766,7 +780,7 @@ function refreshFavUI(changedId) {
 
 /* ---------- routing ---------- */
 function defaultDayView() { const n = londonNow(); const d = DAYS.find(x => x.date === n.date); return "day-" + (d ? d.date : DAYS[0].date).slice(8); }
-const validView = (v) => ["mine", "presenters", "friends", "whatsnew", "tefillah"].includes(v) || DAYS.some(d => "day-" + d.date.slice(8) === v);
+const validView = (v) => ["mine", "presenters", "friends", "whatsnew", "tefillah", "map"].includes(v) || !!roomFromHash(v) || DAYS.some(d => "day-" + d.date.slice(8) === v);
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith("presenter-") && P[h.slice(10)]) {
@@ -879,6 +893,9 @@ document.addEventListener("click", (e) => {
   const st = e.target.closest("[data-star]"); if (st) { toggleFav(st.dataset.star); return; }
   const pb = e.target.closest("[data-p]"); if (pb) { openP(pb.dataset.p); return; }
   const tb = e.target.closest("[data-view]"); if (tb) { state.onlyFav = false; state.onlyFriends = false; go(tb.dataset.view); return; }
+  const rb = e.target.closest("[data-room]");
+  if (rb) { const r = roomKey(rb.dataset.room); if (openPresenter) { setDrawer(false); openPresenter = null; } go("map-" + roomSlug(r)); return; }
+  if (e.target.id === "mapzoom") { mapZoom = !mapZoom; render(); return; }
   const fb = e.target.closest("[data-friend]"); if (fb) { state.friendFilter = fb.dataset.friend || null; render(); return; }
   const d = e.target.closest(".desc"); if (d) { d.classList.toggle("open"); return; }
   if (e.target.id === "onlyfav") { state.onlyFav = !state.onlyFav; render(); return; }
@@ -914,6 +931,41 @@ async function copyList() {
   let out = "My Limmud Festival 2026\n", last = null;
   for (const s of list) { if (s.date !== last) { out += `\n${dayLong(s.date)}\n`; last = s.date; } out += `${s.time}  ${s.title} (${presNames(s)}) · ${s.room}\n`; }
   try { await navigator.clipboard.writeText(out); toast("Copied your list"); } catch (e) { toast("Copy was blocked by the browser"); }
+}
+
+/* ---------- venue map ---------- */
+let MAP = null, mapZoom = window.innerWidth < 700;
+const roomKey = (room) => (MAP && MAP.aliases && MAP.aliases[room]) || room;
+const pinFor = (room) => (MAP && room && MAP.rooms[roomKey(room)]) || null;
+const roomSlug = (room) => String(room).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function roomFromHash(v) {
+  if (!MAP || !v.startsWith("map-")) return null;
+  const slug = v.slice(4);
+  return Object.keys(MAP.rooms).find(r => roomSlug(r) === slug) || null;
+}
+function renderMap(m) {
+  if (!MAP) { m.innerHTML = '<div class="empty"><p>The map could not be loaded.</p></div>'; return; }
+  const room = roomFromHash(state.view);
+  const pin = room ? MAP.rooms[room] : null;
+  const used = [...new Set(DATA.sessions.map(s => roomKey(s.room)).filter(r => MAP.rooms[r]))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  // what's on in this room: from now on during the festival, otherwise everything
+  const n = londonNow(), nowMin = +n.time.slice(0, 2) * 60 + +n.time.slice(3);
+  const inRoom = room ? DATA.sessions.filter(s => roomKey(s.room) === room) : [];
+  const upcoming = inRoom.filter(s => s.date > n.date || (s.date === n.date && s._start + s._dur > nowMin));
+  const list = (upcoming.length ? upcoming : inRoom).slice(0, 6);
+  m.innerHTML = `<div class="viewhead"><div><h2>${room ? esc(room) : "Map"}</h2><p>Hilton, ground floor and mezzanine. Tap a room on any session to find it here.</p></div></div>
+    <div class="mapbar"><button class="chipbtn" type="button" id="mapzoom" aria-pressed="${mapZoom}">${mapZoom ? "Show whole map" : "Zoom in"}</button>${room ? '<button class="chipbtn" type="button" data-view="map">Clear</button>' : ""}</div>
+    <div class="mapwrap" id="mapwrap"><div class="mapinner${mapZoom ? " zoom" : ""}"><img src="${esc(MAP.image)}" alt="Venue map of the Hilton with all Limmud rooms" width="${MAP.w}" height="${MAP.h}">
+      ${pin ? `<span class="pin" id="mappin" style="left:${(pin[0] / MAP.w * 100).toFixed(2)}%;top:${(pin[1] / MAP.h * 100).toFixed(2)}%"></span><span class="pinlabel" style="left:${(pin[0] / MAP.w * 100).toFixed(2)}%;top:${(pin[1] / MAP.h * 100).toFixed(2)}%">${esc(room)}</span>` : ""}
+    </div></div>
+    <div class="roomchips">${used.map(r => `<button class="chipbtn" type="button" data-room="${esc(r)}" aria-pressed="${r === room}">${esc(r)}</button>`).join("")}</div>
+    ${room ? `<div class="wn-h">${upcoming.length ? "Next in " : "In "}${esc(room)}</div>${list.length ? slotsHTML(groupBySlot(list), { showDayBreaks: true }) : '<p class="hint">No sessions listed in this room.</p>'}` : ""}`;
+  if (pin) {
+    const centre = () => { const el = $("mappin"); if (el) el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" }); };
+    const img = m.querySelector(".mapinner img");
+    if (img && !img.complete) img.addEventListener("load", centre, { once: true });
+    requestAnimationFrame(centre);
+  }
 }
 
 /* ---------- install / add to home screen ---------- */
@@ -956,6 +1008,7 @@ async function boot() {
   CHG = ((await chgPromise).entries || []).filter(e => e && e.at).sort((x, y) => (x.at < y.at ? 1 : -1)); indexChanges();
   // extra.json: hand-maintained weekday services + real session lengths (from Limmud's Guidebook app)
   const EXTRA = await extraPromise;
+  MAP = EXTRA.map && EXTRA.map.rooms ? EXTRA.map : null;
   const known = new Set(DATA.sessions.map(x => x.id));
   for (const x of EXTRA.sessions || []) if (!known.has(x.id)) DATA.sessions.push(x);
   DATA.sessions = DATA.sessions.map((x, i) => [x, i]).sort((a, b) => (a[0].date + a[0].time).localeCompare(b[0].date + b[0].time) || a[1] - b[1]).map(a => a[0]);

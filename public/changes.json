@@ -1,6 +1,350 @@
 {
  "entries": [
   {
+   "at": "2026-12-25T10:27Z",
+   "added": [],
+   "removed": [
+    {
+     "id": "17205",
+     "date": "2026-12-26",
+     "time": "14:00",
+     "title": "A breath of fresh air",
+     "room": "Hotel Lobby",
+     "presenters": [
+      "Participant Care Team Limmud"
+     ]
+    },
+    {
+     "id": "17525",
+     "date": "2026-12-26",
+     "time": "19:00",
+     "title": "The Limmud Night Run",
+     "room": "Hotel Lobby",
+     "presenters": [
+      "Fusion Programming Team Limmud"
+     ]
+    },
+    {
+     "id": "17736",
+     "date": "2026-12-27",
+     "time": "07:45",
+     "title": "Vayarutz vayomer: he ran and he talked – or run and chat (1 of 4)",
+     "room": "Hotel Lobby",
+     "presenters": [
+      "Abigail Morris"
+     ]
+    },
+    {
+     "id": "17470",
+     "date": "2026-12-27",
+     "time": "10:15",
+     "title": "Lake walk",
+     "room": "Social Programming Kiosk (Bar)",
+     "presenters": [
+      "Social Programming Team Limmud"
+     ]
+    },
+    {
+     "id": "17619",
+     "date": "2026-12-27",
+     "time": "10:15",
+     "title": "Sketch and stretch",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "presenters": [
+      "Participant Care Team Limmud"
+     ]
+    },
+    {
+     "id": "17206",
+     "date": "2026-12-27",
+     "time": "15:15",
+     "title": "A breath of fresh air",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "presenters": [
+      "Participant Care Team Limmud"
+     ]
+    },
+    {
+     "id": "17735",
+     "date": "2026-12-28",
+     "time": "07:45",
+     "title": "Vayarutz vayomer: he ran and he talked – or run and chat (2 of 4)",
+     "room": "Hotel Lobby",
+     "presenters": [
+      "Abigail Morris"
+     ]
+    },
+    {
+     "id": "17207",
+     "date": "2026-12-28",
+     "time": "10:15",
+     "title": "A breath of fresh air",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "presenters": [
+      "Participant Care Team Limmud"
+     ]
+    },
+    {
+     "id": "17733",
+     "date": "2026-12-28",
+     "time": "11:30",
+     "title": "Uprooting the family tree: Yiddish anarchism and the politics of nostalgia",
+     "room": "Orange 12",
+     "presenters": [
+      "Aleph Ross"
+     ]
+    },
+    {
+     "id": "17621",
+     "date": "2026-12-28",
+     "time": "15:15",
+     "title": "Sketch and stretch",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "presenters": [
+      "Participant Care Team Limmud"
+     ]
+    },
+    {
+     "id": "17524",
+     "date": "2026-12-28",
+     "time": "19:00",
+     "title": "The Limmud Night Run",
+     "room": "Hotel Lobby",
+     "presenters": [
+      "Fusion Programming Team Limmud"
+     ]
+    },
+    {
+     "id": "17737",
+     "date": "2026-12-29",
+     "time": "07:45",
+     "title": "Vayarutz vayomer: he ran and he talked – or run and chat (3 of 4)",
+     "room": "Hotel Lobby",
+     "presenters": [
+      "Abigail Morris"
+     ]
+    },
+    {
+     "id": "17620",
+     "date": "2026-12-29",
+     "time": "10:15",
+     "title": "Sketch and stretch",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "presenters": [
+      "Participant Care Team Limmud"
+     ]
+    },
+    {
+     "id": "17485",
+     "date": "2026-12-29",
+     "time": "14:00",
+     "title": "Limmud fungus foray",
+     "room": "Hotel Lobby",
+     "presenters": [
+      "Michael Green",
+      "Tilla Crowne"
+     ]
+    },
+    {
+     "id": "17204",
+     "date": "2026-12-29",
+     "time": "15:15",
+     "title": "A breath of fresh air",
+     "room": "Wellbeing Hub (Behind the Bar)",
+     "presenters": [
+      "Participant Care Team Limmud"
+     ]
+    },
+    {
+     "id": "17337",
+     "date": "2026-12-29",
+     "time": "16:30",
+     "title": "Family stroll",
+     "room": "Hotel Lobby",
+     "presenters": [
+      "Family Team Limmud",
+      "Stephanie Saffer"
+     ]
+    },
+    {
+     "id": "17738",
+     "date": "2026-12-30",
+     "time": "07:45",
+     "title": "Vayarutz vayomer: he ran and he talked – or run and chat (4 of 4)",
+     "room": "Hotel Lobby",
+     "presenters": [
+      "Abigail Morris"
+     ]
+    }
+   ],
+   "changed": [
+    {
+     "id": "17991",
+     "date": "2026-12-25",
+     "time": "16:00",
+     "title": "Kabbalat Shabbat - Progressive Service",
+     "room": "Red 7",
+     "changes": {
+      "room": [
+       "Red 1",
+       "Red 7"
+      ]
+     }
+    },
+    {
+     "id": "17278",
+     "date": "2026-12-25",
+     "time": "21:00",
+     "title": "Chassidishe tisch",
+     "room": "Orange 10",
+     "changes": {
+      "room": [
+       "Yellow 21",
+       "Orange 10"
+      ]
+     }
+    },
+    {
+     "id": "17711",
+     "date": "2026-12-25",
+     "time": "21:00",
+     "title": "Tisch with instruments",
+     "room": "Red 7",
+     "changes": {
+      "room": [
+       "Red 1",
+       "Red 7"
+      ]
+     }
+    },
+    {
+     "id": "17710",
+     "date": "2026-12-25",
+     "time": "21:00",
+     "title": "Tisch without instruments",
+     "room": "Yellow 21",
+     "changes": {
+      "room": [
+       "Red 7",
+       "Yellow 21"
+      ]
+     }
+    },
+    {
+     "id": "17798",
+     "date": "2026-12-25",
+     "time": "22:15",
+     "title": "Zemer tune-swap",
+     "room": "Yellow 21",
+     "changes": {
+      "room": [
+       "Red 7",
+       "Yellow 21"
+      ]
+     }
+    },
+    {
+     "id": "17999",
+     "date": "2026-12-26",
+     "time": "08:45",
+     "title": "Shabbat Morning - Progressive Service",
+     "room": "Red 7",
+     "changes": {
+      "room": [
+       "Red 1",
+       "Red 7"
+      ]
+     }
+    },
+    {
+     "id": "17996",
+     "date": "2026-12-26",
+     "time": "17:00",
+     "title": "Ma'ariv - Progressive Service",
+     "room": "Red 7",
+     "changes": {
+      "room": [
+       "Red 1",
+       "Red 7"
+      ]
+     }
+    },
+    {
+     "id": "17529",
+     "date": "2026-12-26",
+     "time": "19:00",
+     "title": "Non-Zionist listening and processing circle",
+     "room": "Blue 34",
+     "changes": {
+      "presenters": [
+       [
+        "Ali Coy",
+        "Eliot Cohen"
+       ],
+       [
+        "Ali Coy",
+        "Josh Smith",
+        "Eliot Cohen"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17741",
+     "date": "2026-12-28",
+     "time": "11:30",
+     "title": "Volunteering is not just for festival",
+     "room": "Purple 31",
+     "changes": {
+      "title": [
+       "Volunteering is not just for festival – but come along and microvolunteer today!",
+       "Volunteering is not just for festival"
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17873",
+     "date": "2026-12-29",
+     "time": "16:30",
+     "title": "A Mishnaic series of unfortunate events",
+     "room": "Orange 12",
+     "changes": {
+      "room": [
+       "Purple 31",
+       "Orange 12"
+      ]
+     }
+    },
+    {
+     "id": "17333",
+     "date": "2026-12-29",
+     "time": "16:30",
+     "title": "Family chocolate tasting",
+     "room": "Blue 32",
+     "changes": {
+      "date": [
+       "2026-12-28",
+       "2026-12-29"
+      ]
+     }
+    },
+    {
+     "id": "17484",
+     "date": "2026-12-29",
+     "time": "16:30",
+     "title": "Light the darkness – family session (9+)",
+     "room": "Purple 31",
+     "changes": {
+      "room": [
+       "Orange 12",
+       "Purple 31"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-24T10:17Z",
    "added": [
     {

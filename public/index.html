@@ -610,13 +610,26 @@ function nowSlotKey() {
   for (const s of DATA.sessions) if (s.date === n.date && s.time <= n.time) key = s.date + " " + s.time;
   return key;
 }
+// starred sessions from earlier timeslots that are still running when this slot starts
+function runningInto(date, startMin) {
+  return DATA.sessions.filter(o => favs.has(o.id) && o.date === date && o._start < startMin && o._start + o._dur > startMin);
+}
+function clashCount(date, time, items) {
+  const start = +time.slice(0, 2) * 60 + +time.slice(3);
+  return { n: items.filter(s => favs.has(s.id)).length + runningInto(date, start).length, running: runningInto(date, start) };
+}
+function clashLabel(c) {
+  if (c.n < 2) return "";
+  const run = c.running.length ? ` (incl. ${c.running.map(o => `“${o.title.length > 40 ? o.title.slice(0, 38) + "…" : o.title}” until ${hhmm(o._start + o._dur)}`).join(", ")})` : "";
+  return `${c.n} starred at once${run}: pick one`;
+}
 function slotsHTML(slots, { showDayBreaks = false, markClash = false } = {}) {
   const nk = nowSlotKey();
   let html = "", lastDate = null;
   for (const g of slots) {
     if (showDayBreaks && g.date !== lastDate) { html += `<h3 class="daybreak">${dayLong(g.date)}</h3>`; lastDate = g.date; }
-    const favN = g.items.filter(s => favs.has(s.id)).length;
-    const clash = markClash && favN > 1 ? `<span class="clash">${favN} starred at once: pick one</span>` : "";
+    const cl = markClash ? clashLabel(clashCount(g.date, g.time, g.items)) : "";
+    const clash = cl ? `<span class="clash">${esc(cl)}</span>` : "";
     html += `<section class="slot" id="t-${g.date}-${g.time.replace(":", "")}">
       <div class="slot-h"><time>${g.time}</time>${nk === g.k ? '<span class="now">Now</span>' : ""}<span class="cnt">${g.items.length} session${g.items.length > 1 ? "s" : ""}</span>${clash}</div>
       <div class="cards">${g.items.map(s => cardHTML(s)).join("")}</div></section>`;
@@ -671,13 +684,13 @@ function render() {
 function renderMine(m) {
   const list = DATA.sessions.filter(s => favs.has(s.id));
   const slots = groupBySlot(list);
-  const clashes = slots.filter(g => g.items.length > 1).length;
+  const clashes = slots.filter(g => clashCount(g.date, g.time, g.items).n > 1).length;
   const gone = [...favs].filter(id => !S[id]).map(id => removedInfo.get(id) || { id, title: "A session that is no longer in the programme", date: "2026-12-25", time: "?", room: "" });
   const goneBlock = gone.length ? `<div class="wn-h">Cancelled or removed (${gone.length})</div>${gone.map(r => goneHTML(r, true)).join("")}` : "";
   m.innerHTML = `<div class="viewhead"><div><h2>My Limmud</h2><p>${list.length} starred session${list.length === 1 ? "" : "s"}${clashes ? ` · <span style="color:var(--clash);font-weight:600">${clashes} clash${clashes > 1 ? "es" : ""}</span>` : ""}</p></div>
     <div class="tools">${list.length ? '<button class="chipbtn" type="button" id="dlics">Download calendar (.ics)</button><button class="chipbtn" type="button" id="copylist">Copy as text</button>' : ""}</div></div>
     ${goneBlock}
-    ${list.length ? '<p style="color:var(--muted);font-size:13px;margin:6px 0 0">Calendar entries use the real length where known (services, from the Guidebook app), otherwise 60 minutes.</p>' + slotsHTML(slots, { showDayBreaks: true, markClash: true }) : emptyHTML("Tap the Magen David on any session to add it here.")}`;
+    ${list.length ? '<p style="color:var(--muted);font-size:13px;margin:6px 0 0">Calendar entries use the real length from the Guidebook app (services, films, long workshops), otherwise 60 minutes.</p>' + slotsHTML(slots, { showDayBreaks: true, markClash: true }) : emptyHTML("Tap the Magen David on any session to add it here.")}`;
 }
 function renderFriends(m) {
   const sel = friends.find(f => f.id === state.friendFilter) || null;
@@ -741,9 +754,12 @@ function refreshFavUI(changedId) {
   }
   document.querySelectorAll("#main .slot").forEach(sec => {
     if (state.view === "friends") return;
-    const n = [...sec.querySelectorAll(".card")].filter(c => favs.has(c.dataset.s)).length;
+    const m = sec.id.match(/^t-(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})$/);
+    if (!m) return;
+    const items = [...sec.querySelectorAll(".card")].map(c => S[c.dataset.s]).filter(Boolean);
+    const label = clashLabel(clashCount(m[1], `${m[2]}:${m[3]}`, items));
     let el = sec.querySelector(".slot-h .clash");
-    if (n > 1) { if (!el) { el = document.createElement("span"); el.className = "clash"; sec.querySelector(".slot-h").appendChild(el); } el.textContent = `${n} starred at once: pick one`; }
+    if (label) { if (!el) { el = document.createElement("span"); el.className = "clash"; sec.querySelector(".slot-h").appendChild(el); } el.textContent = label; }
     else if (el) el.remove();
   });
 }

@@ -139,6 +139,11 @@
    "id": "17857",
    "minutes": 135,
    "_title": "28 Dec 20:15 UK Jewish Film presents: Yentl (1983)"
+  },
+  {
+   "id": "17608",
+   "minutes": 75,
+   "_title": "26 Dec 15:45 Seudah Shlishit (until 17:00, Guidebook)"
   }
  ],
  "tefillah": [
@@ -469,6 +474,402 @@
    "kind": "tefillah",
    "url": "https://events.limmud.org/limmud-festival-2026/programme/",
    "desc": "Weekday Shacharit (07:45, 60 min), Progressive minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "932500000",
+   "date": "2026-12-25",
+   "time": "12:00",
+   "dur": 120,
+   "title": "Lunch",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Lunch, 12:00 to 14:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932501000",
+   "date": "2026-12-25",
+   "time": "17:00",
+   "dur": 75,
+   "title": "Families' dinner",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Families' dinner, 17:00 to 18:15. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932502000",
+   "date": "2026-12-25",
+   "time": "17:15",
+   "dur": 90,
+   "title": "Kiddush",
+   "room": "Orange 15",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Kiddush, 17:15 to 18:45. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932503000",
+   "date": "2026-12-25",
+   "time": "19:00",
+   "dur": 120,
+   "title": "Dinner",
+   "room": "Purple 29-30 and Purple 31",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Dinner, 19:00 to 21:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932504000",
+   "date": "2026-12-25",
+   "time": "22:15",
+   "dur": 60,
+   "title": "Late night",
+   "room": "Main Lobby",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Late night, 22:15 to 23:15. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932600000",
+   "date": "2026-12-26",
+   "time": "08:00",
+   "dur": 105,
+   "title": "Breakfast",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Breakfast, 08:00 to 09:45. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932601000",
+   "date": "2026-12-26",
+   "time": "11:00",
+   "dur": 75,
+   "title": "Kiddush",
+   "room": "Orange 15",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Kiddush, 11:00 to 12:15. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932602000",
+   "date": "2026-12-26",
+   "time": "12:30",
+   "dur": 90,
+   "title": "Lunch",
+   "room": "Purple 29-30 and Purple 31",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Lunch, 12:30 to 14:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932603000",
+   "date": "2026-12-26",
+   "time": "17:00",
+   "dur": 90,
+   "title": "Families' dinner",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Families' dinner, 17:00 to 18:30. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932604000",
+   "date": "2026-12-26",
+   "time": "18:30",
+   "dur": 180,
+   "title": "Dinner",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Dinner, 18:30 to 21:30. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932605000",
+   "date": "2026-12-26",
+   "time": "22:45",
+   "dur": 60,
+   "title": "Late night",
+   "room": "Main Lobby",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Late night, 22:45 to 23:45. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "933000000",
+   "date": "2026-12-30",
+   "time": "07:15",
+   "dur": 165,
+   "title": "Breakfast",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Breakfast, 07:15 to 10:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "933001000",
+   "date": "2026-12-30",
+   "time": "10:00",
+   "dur": 180,
+   "title": "Lunch",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Lunch, 10:00 to 13:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932700000",
+   "date": "2026-12-27",
+   "time": "07:15",
+   "dur": 165,
+   "title": "Breakfast",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Breakfast, 07:15 to 10:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932701000",
+   "date": "2026-12-27",
+   "time": "12:00",
+   "dur": 120,
+   "title": "Lunch",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Lunch, 12:00 to 14:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932702000",
+   "date": "2026-12-27",
+   "time": "17:00",
+   "dur": 120,
+   "title": "Families' dinner",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Families' dinner, 17:00 to 19:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932703000",
+   "date": "2026-12-27",
+   "time": "18:30",
+   "dur": 180,
+   "title": "Dinner",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Dinner, 18:30 to 21:30. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932704000",
+   "date": "2026-12-27",
+   "time": "19:15",
+   "dur": 105,
+   "title": "Quiet dinner",
+   "room": "Purple 31",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Quiet dinner, 19:15 to 21:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932705000",
+   "date": "2026-12-27",
+   "time": "22:45",
+   "dur": 60,
+   "title": "Late night",
+   "room": "Main Lobby",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Late night, 22:45 to 23:45. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932800000",
+   "date": "2026-12-28",
+   "time": "07:15",
+   "dur": 165,
+   "title": "Breakfast",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Breakfast, 07:15 to 10:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932801000",
+   "date": "2026-12-28",
+   "time": "12:00",
+   "dur": 120,
+   "title": "Lunch",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Lunch, 12:00 to 14:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932802000",
+   "date": "2026-12-28",
+   "time": "13:00",
+   "dur": 75,
+   "title": "Quiet lunch",
+   "room": "Purple 31",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Quiet lunch, 13:00 to 14:15. Monday and Tuesday only. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932803000",
+   "date": "2026-12-28",
+   "time": "17:00",
+   "dur": 120,
+   "title": "Families' dinner",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Families' dinner, 17:00 to 19:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932804000",
+   "date": "2026-12-28",
+   "time": "18:30",
+   "dur": 180,
+   "title": "Dinner",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Dinner, 18:30 to 21:30. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932805000",
+   "date": "2026-12-28",
+   "time": "19:15",
+   "dur": 105,
+   "title": "Quiet dinner",
+   "room": "Purple 31",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Quiet dinner, 19:15 to 21:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932806000",
+   "date": "2026-12-28",
+   "time": "22:45",
+   "dur": 60,
+   "title": "Late night",
+   "room": "Main Lobby",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Late night, 22:45 to 23:45. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932900000",
+   "date": "2026-12-29",
+   "time": "07:15",
+   "dur": 165,
+   "title": "Breakfast",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Breakfast, 07:15 to 10:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932901000",
+   "date": "2026-12-29",
+   "time": "12:00",
+   "dur": 120,
+   "title": "Lunch",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Lunch, 12:00 to 14:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932902000",
+   "date": "2026-12-29",
+   "time": "13:00",
+   "dur": 75,
+   "title": "Quiet lunch",
+   "room": "Purple 31",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Quiet lunch, 13:00 to 14:15. Monday and Tuesday only. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932903000",
+   "date": "2026-12-29",
+   "time": "17:00",
+   "dur": 120,
+   "title": "Families' dinner",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Families' dinner, 17:00 to 19:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932904000",
+   "date": "2026-12-29",
+   "time": "18:30",
+   "dur": 180,
+   "title": "Dinner",
+   "room": "Purple 29-30",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Dinner, 18:30 to 21:30. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932905000",
+   "date": "2026-12-29",
+   "time": "19:15",
+   "dur": 105,
+   "title": "Quiet dinner",
+   "room": "Purple 31",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Quiet dinner, 19:15 to 21:00. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
+  },
+  {
+   "id": "932906000",
+   "date": "2026-12-29",
+   "time": "22:45",
+   "dur": 60,
+   "title": "Late night",
+   "room": "Main Lobby",
+   "presenters": [],
+   "kind": "meal",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Late night, 22:45 to 23:45. Dining rooms close 20 minutes after last entry. From the Where and When page in Limmud's Guidebook app."
   }
  ],
  "map": {
@@ -648,12 +1049,21 @@
    "Presenter Helpdesk": [
     801,
     358
+   ],
+   "Purple 29-30": [
+    1178,
+    638
    ]
   },
   "aliases": {
    "Social Programming Kiosk (Bar)": "Social Programming Hub",
    "Wellbeing Hub (Behind the Bar)": "Wellbeing Hub",
-   "Hotel Lobby": "Lobby"
+   "Hotel Lobby": "Lobby",
+   "Purple 29-30 and Purple 31": "Purple 29-30",
+   "Main Lobby": "Lobby"
   }
- }
+ },
+ "meal": [
+  "^Seudah Shlishit$"
+ ]
 }

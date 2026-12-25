@@ -212,6 +212,8 @@ dialog::backdrop { background: rgb(10 12 20 / .45); }
 @keyframes pinpulse { 50% { transform: scale(1.18); } }
 .roomchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .roomchips .chipbtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.pill.meal { background: var(--gold-soft); color: var(--ink); border: 1px solid var(--line); }
+.card.meal { background: color-mix(in srgb, var(--surface) 90%, var(--gold-soft)); }
 .pill.tef { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
 .card.tef { background: color-mix(in srgb, var(--surface) 88%, var(--accent-soft)); }
 .pill.moved { background: var(--gold-soft); color: var(--ink); border: 1px solid var(--gold); }
@@ -604,11 +606,11 @@ function cardHTML(s, opts = {}) {
   const f = favs.has(s.id);
   const pres = s.presenters.map(pid => P[pid] ? `<button class="pres" type="button" data-p="${pid}" dir="auto">${hi(P[pid].name, state.q)}</button>` : "").join("");
   const when = opts.showWhen ? `<span class="when">${dayShort(s.date).wd} ${s.time}–${hhmm(s._start + s._dur)}</span>` : "";
-  return `<article class="card${f ? " fav" : ""}${s.kind === "tefillah" ? " tef" : ""}" data-s="${s.id}" id="s-${s.id}">
+  return `<article class="card${f ? " fav" : ""}${s.kind === "tefillah" ? " tef" : s.kind === "meal" ? " meal" : ""}" data-s="${s.id}" id="s-${s.id}">
     <h3 dir="auto"><a href="${esc(s.url)}" target="_blank" rel="noopener">${hi(s.title, state.q)}</a></h3>
     <button class="star" type="button" data-star="${s.id}" aria-pressed="${f}" aria-label="${f ? "Remove from" : "Add to"} favourites: ${esc(s.title)}">${starSvg}</button>
     ${opts.note ? `<p class="chgnote">${esc(opts.note)}</p>` : ""}
-    <div class="meta">${pills.has(s.id) ? `<span class="pill ${pills.get(s.id).kind}">${esc(pills.get(s.id).text)}</span>` : ""}${s.kind === "tefillah" ? '<span class="pill tef">Tefillah</span>' : ""}${when}${!opts.showWhen && s._dur !== 60 ? `<span class="when">until ${hhmm(s._start + s._dur)}</span>` : ""}${pinFor(s.room) ? `<button class="room roombtn" type="button" data-room="${esc(s.room)}" title="Show ${esc(s.room)} on the map"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</button>` : `<span class="room"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</span>`}${pres}${goingHTML(s.id)}<a class="gcal" href="${gcalUrl(s)}" target="_blank" rel="noopener" title="Opens Google Calendar with this session filled in">+ Google Calendar</a></div>
+    <div class="meta">${pills.has(s.id) ? `<span class="pill ${pills.get(s.id).kind}">${esc(pills.get(s.id).text)}</span>` : ""}${s.kind === "tefillah" ? '<span class="pill tef">Tefillah</span>' : s.kind === "meal" ? '<span class="pill meal">Meal</span>' : ""}${when}${!opts.showWhen && s._dur !== 60 ? `<span class="when">until ${hhmm(s._start + s._dur)}</span>` : ""}${pinFor(s.room) ? `<button class="room roombtn" type="button" data-room="${esc(s.room)}" title="Show ${esc(s.room)} on the map"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</button>` : `<span class="room"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</span>`}${pres}${goingHTML(s.id)}<a class="gcal" href="${gcalUrl(s)}" target="_blank" rel="noopener" title="Opens Google Calendar with this session filled in">+ Google Calendar</a></div>
     <p class="desc" dir="auto">${hi(s.desc, state.q)}</p>
   </article>`;
 }
@@ -624,11 +626,11 @@ function nowSlotKey() {
 }
 // starred sessions from earlier timeslots that are still running when this slot starts
 function runningInto(date, startMin) {
-  return DATA.sessions.filter(o => favs.has(o.id) && o.date === date && o._start < startMin && o._start + o._dur > startMin);
+  return DATA.sessions.filter(o => favs.has(o.id) && o.kind !== "meal" && o.date === date && o._start < startMin && o._start + o._dur > startMin);
 }
 function clashCount(date, time, items) {
   const start = +time.slice(0, 2) * 60 + +time.slice(3);
-  return { n: items.filter(s => favs.has(s.id)).length + runningInto(date, start).length, running: runningInto(date, start) };
+  return { n: items.filter(s => favs.has(s.id) && s.kind !== "meal").length + runningInto(date, start).length, running: runningInto(date, start) };
 }
 function clashLabel(c) {
   if (c.n < 2) return "";
@@ -663,7 +665,7 @@ function renderTabs() {
   html += `<button class="tab" role="tab" type="button" data-view="whatsnew" aria-selected="${state.view === "whatsnew" && !state.q}"><b>What's new</b><small>${unseen ? `<span class="newct">${unseen} update${unseen === 1 ? "" : "s"}</span>` : "changes"}</small></button>`;
   if (me) html += `<button class="tab" role="tab" type="button" data-view="friends" aria-selected="${state.view === "friends" && !state.q}"><b>Friends</b><small>${friends.length} sharing</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="map" aria-selected="${(state.view === "map" || state.view.startsWith("map-")) && !state.q}"><b>Map</b><small>rooms</small></button>`;
-  html += `<button class="tab" role="tab" type="button" data-view="tefillah" aria-selected="${state.view === "tefillah" && !state.q}"><b>Tefillah</b><small>services</small></button>`;
+  html += `<button class="tab" role="tab" type="button" data-view="tefillah" aria-selected="${state.view === "tefillah" && !state.q}"><b>Tefillah &amp; meals</b><small>times</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="presenters" aria-selected="${state.view === "presenters" && !state.q}"><b>Presenters</b><small>${Object.keys(P).length}</small></button>`;
   $("tabs").innerHTML = html;
 }
@@ -680,8 +682,10 @@ function render() {
   if (state.view === "presenters") return renderPresenters(m);
   if (state.view === "map" || state.view.startsWith("map-")) return renderMap(m);
   if (state.view === "tefillah") {
-    const list = DATA.sessions.filter(s => s.kind === "tefillah");
-    m.innerHTML = alert + `<div class="viewhead"><div><h2>Tefillah</h2><p>Services from Limmud's Guidebook app. Weekday rooms: Orthodox Yellow 21 · Egalitarian Orange 12 (Red 2 on Wednesday) · Progressive Red 5. Weekday Mincha is Orthodox and Egalitarian only. For the full list of Shabbat services, see the Shabbat Handbook.</p></div></div>
+    const f = state.tmFilter || "all";
+    const list = DATA.sessions.filter(s => (f === "all" ? s.kind === "tefillah" || s.kind === "meal" : s.kind === f));
+    m.innerHTML = alert + `<div class="viewhead"><div><h2>Tefillah &amp; meals</h2><p>From Limmud's Guidebook app. Meals are in Purple 29-30 unless stated; dining rooms close 20 minutes after last entry. Weekday rooms: Orthodox Yellow 21 · Egalitarian Orange 12 (Red 2 on Wednesday) · Progressive Red 5. Weekday Mincha is Orthodox and Egalitarian only. For the full list of Shabbat services, see the Shabbat Handbook.</p></div></div>
+      <div class="fchips">${[["all", "Both"], ["tefillah", "Tefillah"], ["meal", "Meals"]].map(([k, l]) => `<button class="chipbtn" type="button" data-tm="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
       ${slotsHTML(groupBySlot(list), { showDayBreaks: true })}`;
     return;
   }
@@ -690,9 +694,10 @@ function render() {
   let list = day;
   if (state.onlyFav) list = list.filter(s => favs.has(s.id));
   if (state.onlyFriends) list = list.filter(s => friendsBy.has(s.id));
+  if (hideMeals) list = list.filter(s => s.kind !== "meal");
   const nf = day.filter(s => favs.has(s.id)).length, nfr = day.filter(s => friendsBy.has(s.id)).length;
   m.innerHTML = alert + `<div class="viewhead"><div><h2>${dayLong(date)}</h2><p>${day.length} sessions · ${new Set(day.map(s => s.time)).size} timeslots · times are UK time</p></div>
-    <div class="tools"><button class="chipbtn" type="button" id="onlyfav" aria-pressed="${state.onlyFav}">★ Starred only (${nf})</button>${me && friends.length ? `<button class="chipbtn friends" type="button" id="onlyfriends" aria-pressed="${state.onlyFriends}">Friends' picks (${nfr})</button>` : ""}</div></div>
+    <div class="tools"><button class="chipbtn" type="button" id="togglemeals" aria-pressed="${!hideMeals}">Meals ${hideMeals ? "hidden" : "shown"}</button><button class="chipbtn" type="button" id="onlyfav" aria-pressed="${state.onlyFav}">★ Starred only (${nf})</button>${me && friends.length ? `<button class="chipbtn friends" type="button" id="onlyfriends" aria-pressed="${state.onlyFriends}">Friends' picks (${nfr})</button>` : ""}</div></div>
     ${list.length ? slotsHTML(groupBySlot(list), { markClash: true }) : emptyHTML("Nothing here with these filters.")}`;
 }
 function renderMine(m) {
@@ -893,8 +898,10 @@ document.addEventListener("click", (e) => {
   const st = e.target.closest("[data-star]"); if (st) { toggleFav(st.dataset.star); return; }
   const pb = e.target.closest("[data-p]"); if (pb) { openP(pb.dataset.p); return; }
   const tb = e.target.closest("[data-view]"); if (tb) { state.onlyFav = false; state.onlyFriends = false; go(tb.dataset.view); return; }
+  const tm = e.target.closest("[data-tm]"); if (tm) { state.tmFilter = tm.dataset.tm; render(); return; }
   const rb = e.target.closest("[data-room]");
   if (rb) { const r = roomKey(rb.dataset.room); if (openPresenter) { setDrawer(false); openPresenter = null; } go("map-" + roomSlug(r)); return; }
+  if (e.target.id === "togglemeals") { hideMeals = !hideMeals; lsSet("limmud2026-hide-meals", hideMeals ? "1" : ""); render(); return; }
   if (e.target.id === "mapzoom") { mapZoom = !mapZoom; render(); return; }
   const fb = e.target.closest("[data-friend]"); if (fb) { state.friendFilter = fb.dataset.friend || null; render(); return; }
   const d = e.target.closest(".desc"); if (d) { d.classList.toggle("open"); return; }
@@ -935,6 +942,7 @@ async function copyList() {
 
 /* ---------- venue map ---------- */
 let MAP = null, mapZoom = window.innerWidth < 700;
+let hideMeals = (() => { try { return localStorage.getItem("limmud2026-hide-meals") === "1"; } catch (e) { return false; } })();
 const roomKey = (room) => (MAP && MAP.aliases && MAP.aliases[room]) || room;
 const pinFor = (room) => (MAP && room && MAP.rooms[roomKey(room)]) || null;
 const roomSlug = (room) => String(room).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -1015,10 +1023,12 @@ async function boot() {
   const safeRe = (t) => { try { return new RegExp(t); } catch (e) { return null; } };
   const durRules = (EXTRA.durations || []).map(r => ({ ...r, re: r.title ? safeRe(r.title) : null }));
   const tefRes = (EXTRA.tefillah || []).map(safeRe).filter(Boolean);
+  const mealRes = (EXTRA.meal || []).map(safeRe).filter(Boolean);
   for (const s of DATA.sessions) {
     S[s.id] = s;
     s._start = +s.time.slice(0, 2) * 60 + +s.time.slice(3);
     if (!s.kind && tefRes.some(re => re.test(s.title))) s.kind = "tefillah";
+    if (!s.kind && mealRes.some(re => re.test(s.title))) s.kind = "meal";
     const rule = durRules.find(r => r.id === s.id) || durRules.find(r => r.re && r.re.test(s.title));
     s._dur = s.dur || (rule && rule.minutes) || 60;   // Guidebook: most sessions are 60 minutes
   }

@@ -1,0 +1,359 @@
+{
+ "_note": "Hand-maintained additions to the scraped programme. 'durations' fixes session lengths (by session id or by a title regex); 'sessions' adds entries the website doesn't list. Source: Limmud's Guidebook app, 25 Dec 2026.",
+ "durations": [
+  {
+   "title": "^Friday Mincha - .*Service$",
+   "minutes": 30
+  },
+  {
+   "title": "^Kabbalat Shabbat - .*Service$",
+   "minutes": 60
+  },
+  {
+   "title": "^Shabbat Morning - .*Service$",
+   "minutes": 120
+  },
+  {
+   "title": "^Shabbat Mincha - .*Service$",
+   "minutes": 30
+  },
+  {
+   "title": "^Ma'ariv - .*Service$",
+   "minutes": 20
+  },
+  {
+   "title": "^Communal Havdalah$",
+   "minutes": 75
+  }
+ ],
+ "tefillah": [
+  "^(Friday Mincha|Kabbalat Shabbat|Shabbat Morning|Shabbat Mincha|Ma'ariv|Shacharit|Mincha) - .*Service$",
+  "^Communal Havdalah$"
+ ],
+ "sessions": [
+  {
+   "id": "920262711",
+   "date": "2026-12-27",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Orthodox Service",
+   "room": "Yellow 21",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Orthodox minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262712",
+   "date": "2026-12-27",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Egalitarian Service",
+   "room": "Orange 12",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Egalitarian minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262713",
+   "date": "2026-12-27",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Progressive Service",
+   "room": "Red 5",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Progressive minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262721",
+   "date": "2026-12-27",
+   "time": "15:00",
+   "dur": 15,
+   "title": "Mincha - Orthodox Service",
+   "room": "Yellow 21",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Mincha (15:00, 15 min), Orthodox minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262722",
+   "date": "2026-12-27",
+   "time": "15:00",
+   "dur": 15,
+   "title": "Mincha - Egalitarian Service",
+   "room": "Orange 12",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Mincha (15:00, 15 min), Egalitarian minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262731",
+   "date": "2026-12-27",
+   "time": "18:45",
+   "dur": 15,
+   "title": "Ma'ariv - Orthodox Service",
+   "room": "Yellow 21",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Ma'ariv (18:45, 15 min), Orthodox minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262732",
+   "date": "2026-12-27",
+   "time": "18:45",
+   "dur": 15,
+   "title": "Ma'ariv - Egalitarian Service",
+   "room": "Orange 12",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Ma'ariv (18:45, 15 min), Egalitarian minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262733",
+   "date": "2026-12-27",
+   "time": "18:45",
+   "dur": 15,
+   "title": "Ma'ariv - Progressive Service",
+   "room": "Red 5",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Ma'ariv (18:45, 15 min), Progressive minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262811",
+   "date": "2026-12-28",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Orthodox Service",
+   "room": "Yellow 21",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Orthodox minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262812",
+   "date": "2026-12-28",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Egalitarian Service",
+   "room": "Orange 12",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Egalitarian minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262813",
+   "date": "2026-12-28",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Progressive Service",
+   "room": "Red 5",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Progressive minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262821",
+   "date": "2026-12-28",
+   "time": "15:00",
+   "dur": 15,
+   "title": "Mincha - Orthodox Service",
+   "room": "Yellow 21",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Mincha (15:00, 15 min), Orthodox minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262822",
+   "date": "2026-12-28",
+   "time": "15:00",
+   "dur": 15,
+   "title": "Mincha - Egalitarian Service",
+   "room": "Orange 12",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Mincha (15:00, 15 min), Egalitarian minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262831",
+   "date": "2026-12-28",
+   "time": "18:45",
+   "dur": 15,
+   "title": "Ma'ariv - Orthodox Service",
+   "room": "Yellow 21",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Ma'ariv (18:45, 15 min), Orthodox minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262832",
+   "date": "2026-12-28",
+   "time": "18:45",
+   "dur": 15,
+   "title": "Ma'ariv - Egalitarian Service",
+   "room": "Orange 12",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Ma'ariv (18:45, 15 min), Egalitarian minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262833",
+   "date": "2026-12-28",
+   "time": "18:45",
+   "dur": 15,
+   "title": "Ma'ariv - Progressive Service",
+   "room": "Red 5",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Ma'ariv (18:45, 15 min), Progressive minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262911",
+   "date": "2026-12-29",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Orthodox Service",
+   "room": "Yellow 21",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Orthodox minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262912",
+   "date": "2026-12-29",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Egalitarian Service",
+   "room": "Orange 12",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Egalitarian minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262913",
+   "date": "2026-12-29",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Progressive Service",
+   "room": "Red 5",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Progressive minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262921",
+   "date": "2026-12-29",
+   "time": "15:00",
+   "dur": 15,
+   "title": "Mincha - Orthodox Service",
+   "room": "Yellow 21",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Mincha (15:00, 15 min), Orthodox minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262922",
+   "date": "2026-12-29",
+   "time": "15:00",
+   "dur": 15,
+   "title": "Mincha - Egalitarian Service",
+   "room": "Orange 12",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Mincha (15:00, 15 min), Egalitarian minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262931",
+   "date": "2026-12-29",
+   "time": "18:45",
+   "dur": 15,
+   "title": "Ma'ariv - Orthodox Service",
+   "room": "Yellow 21",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Ma'ariv (18:45, 15 min), Orthodox minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262932",
+   "date": "2026-12-29",
+   "time": "18:45",
+   "dur": 15,
+   "title": "Ma'ariv - Egalitarian Service",
+   "room": "Orange 12",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Ma'ariv (18:45, 15 min), Egalitarian minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920262933",
+   "date": "2026-12-29",
+   "time": "18:45",
+   "dur": 15,
+   "title": "Ma'ariv - Progressive Service",
+   "room": "Red 5",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Ma'ariv (18:45, 15 min), Progressive minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920263011",
+   "date": "2026-12-30",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Orthodox Service",
+   "room": "Yellow 21",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Orthodox minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920263012",
+   "date": "2026-12-30",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Egalitarian Service",
+   "room": "Red 2",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Egalitarian minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  },
+  {
+   "id": "920263013",
+   "date": "2026-12-30",
+   "time": "07:45",
+   "dur": 60,
+   "title": "Shacharit - Progressive Service",
+   "room": "Red 5",
+   "presenters": [],
+   "kind": "tefillah",
+   "url": "https://events.limmud.org/limmud-festival-2026/programme/",
+   "desc": "Weekday Shacharit (07:45, 60 min), Progressive minyan. From the Prayer Services page in Limmud's Guidebook app; not listed on the Limmud website."
+  }
+ ]
+}

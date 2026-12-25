@@ -1,8 +1,8 @@
 // Service worker: makes the app installable and keeps the programme readable offline
 // (festival Wi-Fi). Pages and data are network-first, so online visitors always get the
 // latest programme; the cache is only a fallback. The /api is never cached.
-const CACHE = "limmud2026-v1";
-const SHELL = ["/", "/data.json", "/changes.json", "/manifest.webmanifest", "/icons/icon-192.png"];
+const CACHE = "limmud2026-v2";
+const SHELL = ["/", "/data.json", "/changes.json", "/extra.json", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) =>

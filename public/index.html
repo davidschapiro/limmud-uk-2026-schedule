@@ -200,6 +200,8 @@ dialog::backdrop { background: rgb(10 12 20 / .45); }
 .ios-steps svg { vertical-align: -3px; }
 .pill { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 0 8px; white-space: nowrap; line-height: 1.6; }
 .pill.new { background: var(--accent); color: var(--bg); }
+.pill.tef { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+.card.tef { background: color-mix(in srgb, var(--surface) 88%, var(--accent-soft)); }
 .pill.moved { background: var(--gold-soft); color: var(--ink); border: 1px solid var(--gold); }
 .chgnote { grid-column: 1 / -1; margin: 2px 0 0; font-size: 13px; font-weight: 500; color: var(--ink); border-left: 3px solid var(--gold); padding-left: 8px; }
 .alertbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--gold); background: var(--gold-soft); border-radius: 12px; font-size: 14px; }
@@ -590,11 +592,11 @@ function cardHTML(s, opts = {}) {
   const f = favs.has(s.id);
   const pres = s.presenters.map(pid => P[pid] ? `<button class="pres" type="button" data-p="${pid}" dir="auto">${hi(P[pid].name, state.q)}</button>` : "").join("");
   const when = opts.showWhen ? `<span class="when">${dayShort(s.date).wd} ${s.time}–${hhmm(s._start + s._dur)}</span>` : "";
-  return `<article class="card${f ? " fav" : ""}" data-s="${s.id}" id="s-${s.id}">
+  return `<article class="card${f ? " fav" : ""}${s.kind === "tefillah" ? " tef" : ""}" data-s="${s.id}" id="s-${s.id}">
     <h3 dir="auto"><a href="${esc(s.url)}" target="_blank" rel="noopener">${hi(s.title, state.q)}</a></h3>
     <button class="star" type="button" data-star="${s.id}" aria-pressed="${f}" aria-label="${f ? "Remove from" : "Add to"} favourites: ${esc(s.title)}">${starSvg}</button>
     ${opts.note ? `<p class="chgnote">${esc(opts.note)}</p>` : ""}
-    <div class="meta">${pills.has(s.id) ? `<span class="pill ${pills.get(s.id).kind}">${esc(pills.get(s.id).text)}</span>` : ""}${when}<span class="room"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</span>${pres}${goingHTML(s.id)}<a class="gcal" href="${gcalUrl(s)}" target="_blank" rel="noopener" title="Opens Google Calendar with this session filled in">+ Google Calendar</a></div>
+    <div class="meta">${pills.has(s.id) ? `<span class="pill ${pills.get(s.id).kind}">${esc(pills.get(s.id).text)}</span>` : ""}${s.kind === "tefillah" ? '<span class="pill tef">Tefillah</span>' : ""}${when}${!opts.showWhen && s._dur !== 60 ? `<span class="when">until ${hhmm(s._start + s._dur)}</span>` : ""}<span class="room"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</span>${pres}${goingHTML(s.id)}<a class="gcal" href="${gcalUrl(s)}" target="_blank" rel="noopener" title="Opens Google Calendar with this session filled in">+ Google Calendar</a></div>
     <p class="desc" dir="auto">${hi(s.desc, state.q)}</p>
   </article>`;
 }
@@ -635,6 +637,7 @@ function renderTabs() {
   html += `<button class="tab sep" role="tab" type="button" data-view="mine" aria-selected="${state.view === "mine" && !state.q}"><b>My Limmud</b><small class="favct">${nStar} starred</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="whatsnew" aria-selected="${state.view === "whatsnew" && !state.q}"><b>What's new</b><small>${unseen ? `<span class="newct">${unseen} update${unseen === 1 ? "" : "s"}</span>` : "changes"}</small></button>`;
   if (me) html += `<button class="tab" role="tab" type="button" data-view="friends" aria-selected="${state.view === "friends" && !state.q}"><b>Friends</b><small>${friends.length} sharing</small></button>`;
+  html += `<button class="tab" role="tab" type="button" data-view="tefillah" aria-selected="${state.view === "tefillah" && !state.q}"><b>Tefillah</b><small>services</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="presenters" aria-selected="${state.view === "presenters" && !state.q}"><b>Presenters</b><small>${Object.keys(P).length}</small></button>`;
   $("tabs").innerHTML = html;
 }
@@ -649,6 +652,12 @@ function render() {
   if (state.view === "mine") { renderMine(m); if (alert) m.insertAdjacentHTML("afterbegin", alert); return; }
   if (state.view === "friends") { renderFriends(m); if (alert) m.insertAdjacentHTML("afterbegin", alert); return; }
   if (state.view === "presenters") return renderPresenters(m);
+  if (state.view === "tefillah") {
+    const list = DATA.sessions.filter(s => s.kind === "tefillah");
+    m.innerHTML = alert + `<div class="viewhead"><div><h2>Tefillah</h2><p>Services from Limmud's Guidebook app. Weekday rooms: Orthodox Yellow 21 · Egalitarian Orange 12 (Red 2 on Wednesday) · Progressive Red 5. Weekday Mincha is Orthodox and Egalitarian only. For the full list of Shabbat services, see the Shabbat Handbook.</p></div></div>
+      ${slotsHTML(groupBySlot(list), { showDayBreaks: true })}`;
+    return;
+  }
   const date = "2026-12-" + state.view.slice(4);
   const day = DATA.sessions.filter(s => s.date === date);
   let list = day;
@@ -668,7 +677,7 @@ function renderMine(m) {
   m.innerHTML = `<div class="viewhead"><div><h2>My Limmud</h2><p>${list.length} starred session${list.length === 1 ? "" : "s"}${clashes ? ` · <span style="color:var(--clash);font-weight:600">${clashes} clash${clashes > 1 ? "es" : ""}</span>` : ""}</p></div>
     <div class="tools">${list.length ? '<button class="chipbtn" type="button" id="dlics">Download calendar (.ics)</button><button class="chipbtn" type="button" id="copylist">Copy as text</button>' : ""}</div></div>
     ${goneBlock}
-    ${list.length ? '<p style="color:var(--muted);font-size:13px;margin:6px 0 0">Calendar entries run 60 minutes, or less if the next timeslot starts sooner.</p>' + slotsHTML(slots, { showDayBreaks: true, markClash: true }) : emptyHTML("Tap the Magen David on any session to add it here.")}`;
+    ${list.length ? '<p style="color:var(--muted);font-size:13px;margin:6px 0 0">Calendar entries use the real length where known (services, from the Guidebook app), otherwise 60 minutes.</p>' + slotsHTML(slots, { showDayBreaks: true, markClash: true }) : emptyHTML("Tap the Magen David on any session to add it here.")}`;
 }
 function renderFriends(m) {
   const sel = friends.find(f => f.id === state.friendFilter) || null;
@@ -741,7 +750,7 @@ function refreshFavUI(changedId) {
 
 /* ---------- routing ---------- */
 function defaultDayView() { const n = londonNow(); const d = DAYS.find(x => x.date === n.date); return "day-" + (d ? d.date : DAYS[0].date).slice(8); }
-const validView = (v) => ["mine", "presenters", "friends", "whatsnew"].includes(v) || DAYS.some(d => "day-" + d.date.slice(8) === v);
+const validView = (v) => ["mine", "presenters", "friends", "whatsnew", "tefillah"].includes(v) || DAYS.some(d => "day-" + d.date.slice(8) === v);
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith("presenter-") && P[h.slice(10)]) {
@@ -923,15 +932,27 @@ async function boot() {
     if (notInvited) openJoin(jr && !jr.ok ? joinError(jr.e) : "");
     return ok;
   });
+  const extraPromise = fetch("extra.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const chgPromise = fetch("changes.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { entries: [] }).catch(() => ({ entries: [] }));
   try { const r = await fetch("data.json", { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); DATA = await r.json(); }
   catch (e) { $("main").innerHTML = '<div class="loading">The programme data could not be loaded. Reload the page to try again.</div>'; return; }
   DAYS = DATA.days; P = DATA.presenters;
   CHG = ((await chgPromise).entries || []).filter(e => e && e.at).sort((x, y) => (x.at < y.at ? 1 : -1)); indexChanges();
-  for (const s of DATA.sessions) S[s.id] = s;
-  const starts = {};
-  for (const s of DATA.sessions) { s._start = +s.time.slice(0, 2) * 60 + +s.time.slice(3); (starts[s.date] ||= new Set()).add(s._start); }
-  for (const s of DATA.sessions) { const next = [...starts[s.date]].filter(x => x > s._start).sort((a, b) => a - b)[0]; s._dur = next ? Math.min(60, next - s._start) : 60; }
+  // extra.json: hand-maintained weekday services + real session lengths (from Limmud's Guidebook app)
+  const EXTRA = await extraPromise;
+  const known = new Set(DATA.sessions.map(x => x.id));
+  for (const x of EXTRA.sessions || []) if (!known.has(x.id)) DATA.sessions.push(x);
+  DATA.sessions = DATA.sessions.map((x, i) => [x, i]).sort((a, b) => (a[0].date + a[0].time).localeCompare(b[0].date + b[0].time) || a[1] - b[1]).map(a => a[0]);
+  const safeRe = (t) => { try { return new RegExp(t); } catch (e) { return null; } };
+  const durRules = (EXTRA.durations || []).map(r => ({ ...r, re: r.title ? safeRe(r.title) : null }));
+  const tefRes = (EXTRA.tefillah || []).map(safeRe).filter(Boolean);
+  for (const s of DATA.sessions) {
+    S[s.id] = s;
+    s._start = +s.time.slice(0, 2) * 60 + +s.time.slice(3);
+    if (!s.kind && tefRes.some(re => re.test(s.title))) s.kind = "tefillah";
+    const rule = durRules.find(r => r.id === s.id) || durRules.find(r => r.re && r.re.test(s.title));
+    s._dur = s.dur || (rule && rule.minutes) || 60;   // Guidebook: most sessions are 60 minutes
+  }
   for (const s of DATA.sessions) s._hay = norm([s.title, s.desc, s.room, ...s.presenters.map(id => P[id]?.name || "")].join(" \u0001 "));
   for (const p of Object.values(P)) p._hay = norm(p.name);
   $("nowbtn").hidden = !DATA.sessions.some(s => s.date === londonNow().date);

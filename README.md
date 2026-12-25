@@ -15,6 +15,7 @@ functions/api/join.js    POST the invite code to become a member (invite mode)
 functions/api/members.js GET the member list (owners only, shown in Settings → Members)
 functions/api/_middleware.js + functions/_lib/access.js
                          every /api call must carry a valid Cloudflare Access login (JWT verified)
+public/extra.json        hand-maintained: weekday prayer services and real session lengths (from Limmud's Guidebook app)
 scripts/scrape.py        downloads the programme → public/data.json (only rewrites on real changes)
                          and logs what changed → public/changes.json (shown in the "What's new" tab)
 .github/workflows/refresh-programme.yml   runs the scraper daily at 03:17 UTC
@@ -92,7 +93,7 @@ npm run scrape       # refresh public/data.json from events.limmud.org
 ```
 
 ## Notes
-- Times are UK time. Calendar entries run 60 minutes, or less if the next timeslot that day starts sooner (Limmud's pages only publish start times).
+- Times are UK time. Sessions count as 60 minutes (most are, per the Guidebook app) unless `public/extra.json` gives a length; Limmud's website only publishes start times.
 - Stars are cached in the browser too, so the app keeps working on patchy festival Wi-Fi and syncs when back online.
 - Anyone can switch off "Show my stars to friends" in Settings; their stars then only sync across their own devices.
 - After the festival, the scheduled workflow keeps running daily but commits nothing once the programme stops changing. Disable it under Actions when you're done.

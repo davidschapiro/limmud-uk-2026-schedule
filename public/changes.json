@@ -1,6 +1,78 @@
 {
  "entries": [
   {
+   "at": "2026-12-26T09:54Z",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "id": "17383",
+     "date": "2026-12-27",
+     "time": "09:00",
+     "title": "Good morning, Limmud!",
+     "room": "Red 1",
+     "changes": {
+      "presenters": [
+       [
+        "Jacqueline Nicholls",
+        "Fusion Programming Team Limmud"
+       ],
+       [
+        "Jacqueline Nicholls",
+        "Joe Hyman",
+        "Fusion Programming Team Limmud",
+        "Benjamin Ellis"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17384",
+     "date": "2026-12-28",
+     "time": "09:00",
+     "title": "Good morning, Limmud!",
+     "room": "Red 1",
+     "changes": {
+      "presenters": [
+       [
+        "Yaffa Epstein",
+        "Clive Lawton",
+        "Fusion Programming Team Limmud"
+       ],
+       [
+        "Roni Tabick",
+        "Yaffa Epstein",
+        "Clive Lawton",
+        "Fusion Programming Team Limmud"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "17385",
+     "date": "2026-12-29",
+     "time": "09:00",
+     "title": "Good morning, Limmud!",
+     "room": "Red 4",
+     "changes": {
+      "presenters": [
+       [
+        "Yehudis Fletcher",
+        "Keith Kahn-Harris",
+        "Fusion Programming Team Limmud"
+       ],
+       [
+        "Yehudis Fletcher",
+        "Keith Kahn-Harris",
+        "Fusion Programming Team Limmud",
+        "Gaia Ottman"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-25T10:27Z",
    "added": [],
    "removed": [

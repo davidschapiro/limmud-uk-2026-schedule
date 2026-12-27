@@ -768,8 +768,9 @@ function render() {
   const date = "2026-12-" + state.view.slice(4);
   const day = DATA.sessions.filter(s => s.date === date);
   let list = day;
-  if (state.onlyFav) list = list.filter(s => favs.has(s.id));
-  if (state.onlyFriends) list = list.filter(s => friendsBy.has(s.id));
+  // meals have their own switch: the other two filters leave them alone
+  if (state.onlyFav) list = list.filter(s => s.kind === "meal" || favs.has(s.id));
+  if (state.onlyFriends) list = list.filter(s => s.kind === "meal" || friendsBy.has(s.id));
   if (hideMeals) list = list.filter(s => s.kind !== "meal");
   const nf = day.filter(s => favs.has(s.id)).length, nfr = day.filter(s => friendsBy.has(s.id)).length;
   m.innerHTML = alert + `<div class="viewhead"><div><h2>${dayLong(date)}</h2><p>${day.length} sessions · ${new Set(day.map(s => s.time)).size} timeslots · times are UK time</p></div></div>

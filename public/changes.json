@@ -1,6 +1,81 @@
 {
  "entries": [
   {
+   "at": "2026-12-27T09:14Z",
+   "added": [],
+   "removed": [
+    {
+     "id": "17437",
+     "date": "2026-12-26",
+     "time": "21:30",
+     "title": "Israeli Jewry vs Diaspora Jewry",
+     "room": "Orange 12",
+     "presenters": [
+      "Andres Tassara"
+     ]
+    },
+    {
+     "id": "17191",
+     "date": "2026-12-30",
+     "time": "11:30",
+     "title": "'Oy vey ist mir': exploring the physical and mental health legacy of pogroms, persecution, and migration on the Jewish people",
+     "room": "Red 5",
+     "presenters": [
+      "Nikki Scheiner"
+     ]
+    }
+   ],
+   "changed": [
+    {
+     "id": "17718",
+     "date": "2026-12-27",
+     "time": "14:00",
+     "title": "Two Jewish women who changed Progressive Judaism – and the world!",
+     "room": "Red 5",
+     "changes": {
+      "room": [
+       "Red 9",
+       "Red 5"
+      ]
+     }
+    },
+    {
+     "id": "17344",
+     "date": "2026-12-28",
+     "time": "17:45",
+     "title": "Find your chutzpah!",
+     "room": "Red 3",
+     "changes": {
+      "date": [
+       "2026-12-30",
+       "2026-12-28"
+      ],
+      "time": [
+       "11:30",
+       "17:45"
+      ],
+      "room": [
+       "Red 8",
+       "Red 3"
+      ]
+     }
+    },
+    {
+     "id": "17313",
+     "date": "2026-12-28",
+     "time": "20:15",
+     "title": "Did Judaism invent the nudge?",
+     "room": "Orange 12",
+     "changes": {
+      "room": [
+       "Yellow 21",
+       "Orange 12"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-26T09:54Z",
    "added": [],
    "removed": [],

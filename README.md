@@ -1,15 +1,16 @@
 # Limmud Festival 2026 – programme browser
 
-A private planner for Limmud Festival UK 2026 (25–30 December): browse the programme by day, search everything, open presenter bios, star sessions with a Magen David, see which sessions your friends starred, and export your picks to a calendar.
+A private planner for Limmud Festival UK 2026 (25–30 December): browse the programme by day, search everything, open presenter bios, star sessions with a Magen David, see which sessions your friends starred, mark the ones you went to, and export your picks to a calendar.
 
 - **Hosting:** Cloudflare Pages (static page + Pages Functions)
 - **Login:** Cloudflare Access (email one-time PIN, only for addresses you allow)
-- **Storage:** one Workers KV namespace, one key per person (`user:<email>` → `{ name, ids, share, updatedAt }`)
+- **Storage:** one Workers KV namespace; per person `user:<email>` → `{ name, ids, share, updatedAt }` and `went:<email>` → `{ marks, updatedAt }`
 - **Programme data:** `public/data.json`, refreshed nightly from events.limmud.org by a GitHub Action
 
 ```
 public/                  the app (index.html) and the programme (data.json)
 functions/api/me.js      GET/PUT your own stars, display name, sharing switch
+functions/api/went.js    GET/PUT the sessions you marked "I went" (private, never shown to friends or owners)
 functions/api/friends.js GET everyone else's shared stars (names only, never emails)
 functions/api/join.js    POST the invite code to become a member (invite mode)
 functions/api/members.js GET the member list (owners only, shown in Settings → Members)
@@ -73,7 +74,7 @@ Without the link they see a "Join the group" box where they can type the code. 1
 - People who had saved stars before invite mode was switched on stay members automatically.
 - Link leaked? Change `INVITE_CODE` and redeploy; existing members stay in.
 - See who has joined: Settings → **Members**, visible only to addresses in `OWNERS_EMAILS` (name, email, join date, number of stars, whether they share). Set `OWNERS_EMAILS` to your own address to get it.
-- Remove someone: delete their `member:<email>` and `user:<email>` keys in the KV namespace. With the Access policy on "Everyone" they can still log in and browse, but can't see the group's stars.
+- Remove someone: delete their `member:<email>`, `user:<email>` and `went:<email>` keys in the KV namespace. With the Access policy on "Everyone" they can still log in and browse, but can't see the group's stars.
 - The free Zero Trust plan allows 50 users; everyone who completes a login takes a seat (Zero Trust → Settings → Account → seats).
 
 ### 5. Nightly refresh

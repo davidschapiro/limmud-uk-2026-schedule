@@ -28,7 +28,7 @@
   --accent-soft: #e6e9fb;
   --gold: #c8930a;
   --gold-soft: #fbf1d6;
-  --clash: #b4332b;
+  --clash: #b4332b; --went: #23744a;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --z-red: #d64541; --z-orange: #e6862e; --z-yellow: #d9b310; --z-green: #3c9a5f;
@@ -38,13 +38,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #10131c; --surface: #191e2b; --ink: #e8eaf2; --muted: #9aa1b7; --line: #2a3142;
-    --accent: #9aa8ff; --accent-soft: #232a45; --gold: #f2c14e; --gold-soft: #3a3120; --clash: #ff7b70;
+    --accent: #9aa8ff; --accent-soft: #232a45; --gold: #f2c14e; --gold-soft: #3a3120; --clash: #ff7b70; --went: #6fcf97;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #10131c; --surface: #191e2b; --ink: #e8eaf2; --muted: #9aa1b7; --line: #2a3142;
-  --accent: #9aa8ff; --accent-soft: #232a45; --gold: #f2c14e; --gold-soft: #3a3120; --clash: #ff7b70;
+  --accent: #9aa8ff; --accent-soft: #232a45; --gold: #f2c14e; --gold-soft: #3a3120; --clash: #ff7b70; --went: #6fcf97;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -227,6 +227,10 @@ dialog::backdrop { background: rgb(10 12 20 / .45); }
 .gone .when, .gone .room { font-size: 13px; }
 details.descedits summary { cursor: pointer; color: var(--muted); font-size: 14px; margin: 12px 0 8px; }
 .tab .newct { color: var(--accent); font-weight: 600; }
+.went { grid-column: 1 / -1; justify-self: start; margin-top: 4px; border: 1px solid var(--line); background: none; color: var(--muted); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; font-size: 13px; font-weight: 500; }
+.went:hover { border-color: var(--went); color: var(--went); }
+.went[aria-pressed="true"], .chipbtn.w[aria-pressed="true"] { background: var(--went); border-color: var(--went); color: var(--surface); }
+.tab .wentct { color: var(--went); font-weight: 600; }
 .ghost { border: 1px solid var(--line); background: none; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
 </style>
 </head>
@@ -351,7 +355,7 @@ let favs = new Set();
 let me = null;                 // { email, name, share } once signed in
 let friends = [];              // [{ id, name, ids }]
 let friendsBy = new Map();     // sessionId -> [names]
-const state = { view: null, q: "", onlyFav: false, onlyFriends: false, friendFilter: null };
+const state = { view: null, q: "", onlyFav: false, onlyFriends: false, friendFilter: null, mineWent: false };
 let lastView = null, openPresenter = null;
 
 const $ = (id) => document.getElementById(id);
@@ -413,6 +417,48 @@ async function flushSave() {
 }
 window.addEventListener("online", () => { if (dirty) flushSave(); });
 
+/* ---------- "went" marks: local cache + /api/went (private, never shared with friends) ----------
+   marks = { sessionId: { on, t } }; the newest mark per session wins, so devices merge. */
+const LS_WENT = "limmud2026-went";
+let marks = {}, wentBusy = false, wentAgain = false, wentTimer = null;
+const went = (id) => !!(marks[id] && marks[id].on);
+const wentList = () => DATA.sessions.filter(s => went(s.id));
+function mergeMarks(from) {
+  let changed = false;
+  for (const [id, m] of Object.entries(from || {})) {
+    if (m && typeof m.t === "number" && (!marks[id] || m.t > marks[id].t)) { marks[id] = { on: !!m.on, t: m.t }; changed = true; }
+  }
+  return changed;
+}
+function loadWentLocal() { try { mergeMarks(JSON.parse(localStorage.getItem(LS_WENT) || "{}")); } catch (e) {} }
+function saveWentLocal() { loadWentLocal(); try { localStorage.setItem(LS_WENT, JSON.stringify(marks)); } catch (e) {} }
+function toggleWent(id) {
+  marks[id] = { on: !went(id), t: Math.max(Date.now(), (marks[id]?.t || 0) + 1) };
+  saveWentLocal(); refreshFavUI(id);
+  clearTimeout(wentTimer); wentTimer = setTimeout(syncWent, 800);
+}
+// fetches the server's marks and uploads whatever is newer here; throws nothing, returns true if synced
+async function syncWent() {
+  if (wentBusy) { wentAgain = true; return false; }
+  wentBusy = true;
+  let ok = false;
+  try {
+    const server = (await api("GET", "/api/went")).marks || {};
+    if (mergeMarks(server)) { saveWentLocal(); refreshFavUI(); }
+    const newer = Object.fromEntries(Object.entries(marks).filter(([id, m]) => !server[id] || m.t > server[id].t));
+    if (Object.keys(newer).length) await api("PUT", "/api/went", { marks: newer });
+    ok = true;
+    if (me && !dirty && !writing) statusOk();
+  } catch (e) {
+    statusFail(e);
+    if (navigator.onLine && !e.expired && !e.notInvited) { clearTimeout(wentTimer); wentTimer = setTimeout(syncWent, 15000); }
+  }
+  wentBusy = false;
+  if (wentAgain) { wentAgain = false; return syncWent(); }
+  return ok;
+}
+window.addEventListener("online", syncWent);
+
 async function loadMe() {
   try {
     const d = await api("GET", "/api/me");
@@ -439,7 +485,7 @@ async function loadFriends() {
 }
 async function refreshAll() {
   const ok = await loadMe();
-  if (ok) await loadFriends();
+  if (ok) { await loadFriends(); await syncWent(); }
   rerenderKeepScroll();
 }
 let lastRefresh = 0;
@@ -549,6 +595,7 @@ function londonNow() {
   const g = (t) => parts.find(p => p.type === t).value;
   return { date: `${g("year")}-${g("month")}-${g("day")}`, time: `${g("hour")}:${g("minute")}` };
 }
+const started = (s) => { const n = londonNow(); return s.date + s.time <= n.date + n.time; };
 function initials(name) { const w = name.replace(/^(Rabbi|Dr|Prof|The)\s+/i, "").split(/\s+/).filter(Boolean); return ((w[0] || "")[0] || "") + (w.length > 1 ? w[w.length - 1][0] : ""); }
 function hi(text, q) {
   const t = esc(text);
@@ -612,6 +659,7 @@ function cardHTML(s, opts = {}) {
     ${opts.note ? `<p class="chgnote">${esc(opts.note)}</p>` : ""}
     <div class="meta">${pills.has(s.id) ? `<span class="pill ${pills.get(s.id).kind}">${esc(pills.get(s.id).text)}</span>` : ""}${s.kind === "tefillah" ? '<span class="pill tef">Tefillah</span>' : s.kind === "meal" ? '<span class="pill meal">Meal</span>' : ""}${when}${!opts.showWhen && s._dur !== 60 ? `<span class="when">until ${hhmm(s._start + s._dur)}</span>` : ""}${pinFor(s.room) ? `<button class="room roombtn" type="button" data-room="${esc(s.room)}" title="Show ${esc(s.room)} on the map"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</button>` : `<span class="room"><i style="--z:${zoneColor(s.room)}"></i>${hi(s.room, state.q)}</span>`}${pres}${goingHTML(s.id)}<a class="gcal" href="${gcalUrl(s)}" target="_blank" rel="noopener" title="Opens Google Calendar with this session filled in">+ Google Calendar</a></div>
     <p class="desc" dir="auto">${hi(s.desc, state.q)}</p>
+    ${went(s.id) || (s.kind !== "meal" && started(s)) ? `<button class="went" type="button" data-went="${s.id}" aria-pressed="${went(s.id)}" aria-label="I went to: ${esc(s.title)}">${went(s.id) ? "✓ Went" : "I went"}</button>` : ""}
   </article>`;
 }
 function groupBySlot(list) {
@@ -630,6 +678,7 @@ function runningInto(date, startMin) {
 }
 function clashCount(date, time, items) {
   const start = +time.slice(0, 2) * 60 + +time.slice(3);
+  if (items.some(s => went(s.id))) return { n: 0, running: [] };   // already chosen
   return { n: items.filter(s => favs.has(s.id) && s.kind !== "meal").length + runningInto(date, start).length, running: runningInto(date, start) };
 }
 function clashLabel(c) {
@@ -661,7 +710,7 @@ function renderTabs() {
     html += `<button class="tab" role="tab" type="button" data-view="${v}" aria-selected="${state.view === v && !state.q}"><b>${dayShort(d.date).wd} ${d.date.slice(8)}</b><small>${counts[d.date] ? `<span class="favct">★ ${counts[d.date]}</span>` : "Dec"}</small></button>`;
   }
   const nStar = [...favs].filter(id => S[id]).length, unseen = unseenCount();
-  html += `<button class="tab sep" role="tab" type="button" data-view="mine" aria-selected="${state.view === "mine" && !state.q}"><b>My Limmud</b><small class="favct">${nStar} starred</small></button>`;
+  html += `<button class="tab sep" role="tab" type="button" data-view="mine" aria-selected="${state.view === "mine" && !state.q}"><b>My Limmud</b><small><span class="favct">★ ${nStar}</span>${wentList().length ? ` <span class="wentct">✓ ${wentList().length}</span>` : ""}</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="whatsnew" aria-selected="${state.view === "whatsnew" && !state.q}"><b>What's new</b><small>${unseen ? `<span class="newct">${unseen} update${unseen === 1 ? "" : "s"}</span>` : "changes"}</small></button>`;
   if (me) html += `<button class="tab" role="tab" type="button" data-view="friends" aria-selected="${state.view === "friends" && !state.q}"><b>Friends</b><small>${friends.length} sharing</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="map" aria-selected="${(state.view === "map" || state.view.startsWith("map-")) && !state.q}"><b>Map</b><small>rooms</small></button>`;
@@ -700,14 +749,26 @@ function render() {
     <div class="tools"><button class="chipbtn" type="button" id="togglemeals" aria-pressed="${!hideMeals}">Meals ${hideMeals ? "hidden" : "shown"}</button><button class="chipbtn" type="button" id="onlyfav" aria-pressed="${state.onlyFav}">★ Starred only (${nf})</button>${me && friends.length ? `<button class="chipbtn friends" type="button" id="onlyfriends" aria-pressed="${state.onlyFriends}">Friends' picks (${nfr})</button>` : ""}</div></div>
     ${list.length ? slotsHTML(groupBySlot(list), { markClash: true }) : emptyHTML("Nothing here with these filters.")}`;
 }
+function mineChips() {
+  return `<button class="chipbtn" type="button" data-mine="star" aria-pressed="${!state.mineWent}">★ Starred (${[...favs].filter(id => S[id]).length})</button><button class="chipbtn w" type="button" data-mine="went" aria-pressed="${state.mineWent}">✓ Went (${wentList().length})</button>`;
+}
+function renderWent(m) {
+  const list = wentList();
+  const gone = Object.keys(marks).filter(id => went(id) && !S[id] && removedInfo.has(id)).map(id => removedInfo.get(id));
+  m.innerHTML = `<div class="viewhead"><div><h2>Sessions I went to</h2><p>${list.length} session${list.length === 1 ? "" : "s"} · only you can see this list</p></div>
+    <div class="tools">${mineChips()}${list.length ? '<button class="chipbtn" type="button" id="copylist">Copy as text</button>' : ""}</div></div>
+    ${gone.length ? `<div class="wn-h">No longer in the programme (${gone.length})</div>${gone.map(r => goneHTML(r, false)).join("")}` : ""}
+    ${list.length ? slotsHTML(groupBySlot(list), { showDayBreaks: true }) : gone.length ? "" : emptyHTML("Nothing marked yet. Once a session has started, its card shows an “I went” button.")}`;
+}
 function renderMine(m) {
+  if (state.mineWent) return renderWent(m);
   const list = DATA.sessions.filter(s => favs.has(s.id));
   const slots = groupBySlot(list);
   const clashes = slots.filter(g => clashCount(g.date, g.time, g.items).n > 1).length;
   const gone = [...favs].filter(id => !S[id]).map(id => removedInfo.get(id) || { id, title: "A session that is no longer in the programme", date: "2026-12-25", time: "?", room: "" });
   const goneBlock = gone.length ? `<div class="wn-h">Cancelled or removed (${gone.length})</div>${gone.map(r => goneHTML(r, true)).join("")}` : "";
   m.innerHTML = `<div class="viewhead"><div><h2>My Limmud</h2><p>${list.length} starred session${list.length === 1 ? "" : "s"}${clashes ? ` · <span style="color:var(--clash);font-weight:600">${clashes} clash${clashes > 1 ? "es" : ""}</span>` : ""}</p></div>
-    <div class="tools">${list.length ? '<button class="chipbtn" type="button" id="dlics">Download calendar (.ics)</button><button class="chipbtn" type="button" id="copylist">Copy as text</button>' : ""}</div></div>
+    <div class="tools">${mineChips()}${list.length ? '<button class="chipbtn" type="button" id="dlics">Download calendar (.ics)</button><button class="chipbtn" type="button" id="copylist">Copy as text</button>' : ""}</div></div>
     ${goneBlock}
     ${list.length ? '<p style="color:var(--muted);font-size:13px;margin:6px 0 0">Calendar entries use the real length from the Guidebook app (services, films, long workshops), otherwise 60 minutes.</p>' + slotsHTML(slots, { showDayBreaks: true, markClash: true }) : emptyHTML("Tap the Magen David on any session to add it here.")}`;
 }
@@ -756,13 +817,17 @@ function renderDrawer() {
 function rerenderKeepScroll() { const y = scrollY; render(); scrollTo(0, y); if (openPresenter) renderDrawer(); }
 
 function refreshFavUI(changedId) {
+  if (!DATA || !state.view) return;
   document.querySelectorAll(".card").forEach(c => {
     const id = c.dataset.s, f = favs.has(id);
     c.classList.toggle("fav", f);
     const b = c.querySelector(".star");
     if (b) { b.setAttribute("aria-pressed", f); b.setAttribute("aria-label", `${f ? "Remove from" : "Add to"} favourites: ${S[id].title}`); }
+    const w = c.querySelector(".went");
+    if (w) { w.setAttribute("aria-pressed", went(id)); w.textContent = went(id) ? "✓ Went" : "I went"; }
   });
   renderTabs();
+  document.querySelectorAll("[data-mine]").forEach(b => { b.textContent = b.dataset.mine === "went" ? `✓ Went (${wentList().length})` : `★ Starred (${[...favs].filter(id => S[id]).length})`; });
   if (state.q) return;
   if (state.view === "presenters") return rerenderKeepScroll();
   if (state.view === "mine" && changedId === undefined) return render();
@@ -880,7 +945,7 @@ function joinError(e) {
 }
 async function afterJoin() {
   $("joindlg").open && $("joindlg").close();
-  if (await loadMe()) { await loadFriends(); rerenderKeepScroll(); toast("You're in. Welcome!"); }
+  if (await loadMe()) { await loadFriends(); await syncWent(); rerenderKeepScroll(); toast("You're in. Welcome!"); }
 }
 $("joinform").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -896,6 +961,8 @@ $("join-later").addEventListener("click", () => $("joindlg").close());
 /* ---------- events ---------- */
 document.addEventListener("click", (e) => {
   const st = e.target.closest("[data-star]"); if (st) { toggleFav(st.dataset.star); return; }
+  const wt = e.target.closest("[data-went]"); if (wt) { toggleWent(wt.dataset.went); return; }
+  const mb = e.target.closest("[data-mine]"); if (mb) { state.mineWent = mb.dataset.mine === "went"; render(); return; }
   const pb = e.target.closest("[data-p]"); if (pb) { openP(pb.dataset.p); return; }
   const tb = e.target.closest("[data-view]"); if (tb) { state.onlyFav = false; state.onlyFriends = false; go(tb.dataset.view); return; }
   const tm = e.target.closest("[data-tm]"); if (tm) { state.tmFilter = tm.dataset.tm; render(); return; }
@@ -934,8 +1001,8 @@ if (window.ResizeObserver) new ResizeObserver(setHdr).observe($("top"));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHdr);
 
 async function copyList() {
-  const list = DATA.sessions.filter(s => favs.has(s.id));
-  let out = "My Limmud Festival 2026\n", last = null;
+  const list = state.mineWent ? wentList() : DATA.sessions.filter(s => favs.has(s.id));
+  let out = (state.mineWent ? "Sessions I went to, Limmud Festival 2026" : "My Limmud Festival 2026") + "\n", last = null;
   for (const s of list) { if (s.date !== last) { out += `\n${dayLong(s.date)}\n`; last = s.date; } out += `${s.time}  ${s.title} (${presNames(s)}) · ${s.room}\n`; }
   try { await navigator.clipboard.writeText(out); toast("Copied your list"); } catch (e) { toast("Copy was blocked by the browser"); }
 }
@@ -995,7 +1062,7 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
 
 /* ---------- boot ---------- */
 async function boot() {
-  loadLocal();
+  loadLocal(); loadWentLocal();
   let joinPromise = Promise.resolve(null);
   const jh = decodeURIComponent(location.hash.slice(1));
   if (jh.startsWith("join-")) {
@@ -1038,7 +1105,7 @@ async function boot() {
   const fetched = DATA.fetched ? new Date(DATA.fetched.replace("Z", ":00Z")).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "unknown";
   $("foot").innerHTML = `Programme from <a href="https://events.limmud.org/limmud-festival-2026/programme/" target="_blank" rel="noopener">events.limmud.org</a>, refreshed nightly (last change picked up: ${esc(fetched)}). Session titles link to the official page. Press / to search.`;
   setHdr(); route(); setHdr();
-  if (await mePromise) { await loadFriends(); lastRefresh = Date.now(); }
+  if (await mePromise) { await loadFriends(); await syncWent(); lastRefresh = Date.now(); }
   // stars on sessions that disappeared are kept, so My Limmud can show them as cancelled
   rerenderKeepScroll();
 }

@@ -721,6 +721,7 @@ function renderTabs() {
   const counts = {};
   for (const id of favs) { const s = S[id]; if (s) counts[s.date] = (counts[s.date] || 0) + 1; }
   let html = "";
+  html += `<button class="tab" role="tab" type="button" data-view="map" aria-selected="${(state.view === "map" || state.view.startsWith("map-")) && !state.q}"><b>Map</b><small>rooms</small></button>`;
   for (const d of DAYS) {
     const v = "day-" + d.date.slice(8);
     html += `<button class="tab" role="tab" type="button" data-view="${v}" aria-selected="${state.view === v && !state.q}"><b>${dayShort(d.date).wd} ${d.date.slice(8)}</b><small>${counts[d.date] ? `<span class="favct">★ ${counts[d.date]}</span>` : "Dec"}</small></button>`;
@@ -729,7 +730,6 @@ function renderTabs() {
   html += `<button class="tab sep" role="tab" type="button" data-view="mine" aria-selected="${state.view === "mine" && !state.q}"><b>My Limmud</b><small><span class="favct">★ ${nStar}</span>${wentList().length ? ` <span class="wentct">✓ ${wentList().length}</span>` : ""}</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="whatsnew" aria-selected="${state.view === "whatsnew" && !state.q}"><b>What's new</b><small>${unseen ? `<span class="newct">${unseen} update${unseen === 1 ? "" : "s"}</span>` : "changes"}</small></button>`;
   if (me) html += `<button class="tab" role="tab" type="button" data-view="friends" aria-selected="${state.view === "friends" && !state.q}"><b>Friends</b><small>${friends.length} sharing</small></button>`;
-  html += `<button class="tab" role="tab" type="button" data-view="map" aria-selected="${(state.view === "map" || state.view.startsWith("map-")) && !state.q}"><b>Map</b><small>rooms</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="tefillah" aria-selected="${state.view === "tefillah" && !state.q}"><b>Tefillah &amp; meals</b><small>times</small></button>`;
   html += `<button class="tab" role="tab" type="button" data-view="presenters" aria-selected="${state.view === "presenters" && !state.q}"><b>Presenters</b><small>${Object.keys(P).length}</small></button>`;
   $("tabs").innerHTML = html;
@@ -750,8 +750,9 @@ function render() {
     const f = state.tmFilter || "all";
     const list = DATA.sessions.filter(s => (f === "all" ? s.kind === "tefillah" || s.kind === "meal" : s.kind === f));
     m.innerHTML = alert + `<div class="viewhead"><div><h2>Tefillah &amp; meals</h2><p>From Limmud's Guidebook app. Meals are in Purple 29-30 unless stated; dining rooms close 20 minutes after last entry. Weekday rooms: Orthodox Yellow 21 · Egalitarian Orange 12 (Red 2 on Wednesday) · Progressive Red 5. Weekday Mincha is Orthodox and Egalitarian only. For the full list of Shabbat services, see the Shabbat Handbook.</p></div></div>
-      <div class="fchips">${[["all", "Both"], ["tefillah", "Tefillah"], ["meal", "Meals"]].map(([k, l]) => `<button class="chipbtn" type="button" data-tm="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
+      <div class="filterbar" id="filterbar">${[["all", "Both"], ["tefillah", "Tefillah"], ["meal", "Meals"]].map(([k, l]) => `<button class="chipbtn" type="button" data-tm="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
       ${slotsHTML(groupBySlot(list), { showDayBreaks: true })}`;
+    setHdr();
     return;
   }
   const date = "2026-12-" + state.view.slice(4);
@@ -866,6 +867,15 @@ function refreshFavUI(changedId) {
 }
 
 /* ---------- routing ---------- */
+// Tefillah & meals: open at the first service or meal that hasn't ended yet (top of the page if there's none)
+function scrollToNext() {
+  const n = londonNow(), nowMin = +n.time.slice(0, 2) * 60 + +n.time.slice(3);
+  const slots = [...document.querySelectorAll("#main .slot")];
+  let el = slots.find(x => [...x.querySelectorAll(".card")].some(c => { const s = S[c.dataset.s]; return s.date > n.date || (s.date === n.date && s._start + s._dur > nowMin); }));
+  if (!el || el === slots[0]) return scrollTo(0, 0);
+  if (el.previousElementSibling.matches(".daybreak")) el = el.previousElementSibling;   // keep the day's heading in view
+  window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - $("top").offsetHeight - barH() - 4, behavior: "instant" });
+}
 function defaultDayView() { const n = londonNow(); const d = DAYS.find(x => x.date === n.date); return "day-" + (d ? d.date : DAYS[0].date).slice(8); }
 const validView = (v) => ["mine", "presenters", "friends", "whatsnew", "tefillah", "map"].includes(v) || !!roomFromHash(v) || DAYS.some(d => "day-" + d.date.slice(8) === v);
 function route() {
@@ -878,9 +888,9 @@ function route() {
   const v = validView(h) ? h : (state.view || defaultDayView());
   const changed = v !== state.view;
   state.view = v; lastView = v;
-  if (changed || !$("main").querySelector(".viewhead")) { render(); if (changed) scrollTo(0, 0); }
+  if (changed || !$("main").querySelector(".viewhead")) { render(); if (changed) { if (v === "tefillah") scrollToNext(); else scrollTo(0, 0); } }
 }
-function go(v) { if (state.q) { state.q = ""; $("q").value = ""; $("qclear").hidden = true; } if (location.hash === "#" + v) render(); else location.hash = v; }
+function go(v) { if (state.q) { state.q = ""; $("q").value = ""; $("qclear").hidden = true; } if (location.hash === "#" + v) { render(); if (v === "tefillah") scrollToNext(); } else location.hash = v; }
 let openedFromApp = false;
 function openP(pid) { openedFromApp = true; location.hash = "presenter-" + pid; }
 function closeP() { if (openedFromApp && history.length > 1) { openedFromApp = false; history.back(); } else location.hash = state.view || defaultDayView(); }
@@ -982,7 +992,7 @@ document.addEventListener("click", (e) => {
   const mb = e.target.closest("[data-mine]"); if (mb) { state.mineWent = mb.dataset.mine === "went"; render(); return; }
   const pb = e.target.closest("[data-p]"); if (pb) { openP(pb.dataset.p); return; }
   const tb = e.target.closest("[data-view]"); if (tb) { state.onlyFav = false; state.onlyFriends = false; go(tb.dataset.view); return; }
-  const tm = e.target.closest("[data-tm]"); if (tm) { state.tmFilter = tm.dataset.tm; render(); return; }
+  const tm = e.target.closest("[data-tm]"); if (tm) { state.tmFilter = tm.dataset.tm; render(); scrollToNext(); return; }
   const rb = e.target.closest("[data-room]");
   if (rb) { const r = roomKey(rb.dataset.room); if (openPresenter) { setDrawer(false); openPresenter = null; } go("map-" + roomSlug(r)); return; }
   if (e.target.id === "togglemeals") { hideMeals = !hideMeals; lsSet("limmud2026-hide-meals", hideMeals ? "1" : ""); renderAtSlot(); return; }

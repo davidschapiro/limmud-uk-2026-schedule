@@ -301,6 +301,11 @@ details.descedits summary { cursor: pointer; color: var(--muted); font-size: 14p
         <button type="button" data-theme-opt="dark">Dark</button>
       </div>
     </div>
+    <section class="members" id="set-refresh" hidden>
+      <h3>Programme refresh</h3>
+      <a href="https://github.com/davidschapiro/limmud-uk-2026-schedule/actions/workflows/refresh-programme.yml" target="_blank" rel="noopener">Refresh the programme on GitHub ↗</a>
+      <p class="hint" style="margin:0">Tap “Run workflow” there, then reopen the app after about two minutes. Only owners see this link.</p>
+    </section>
     <section class="members" id="set-members" hidden>
       <h3>Members <span id="mem-count"></span></h3>
       <ul class="memlist" id="mem-list"></ul>
@@ -882,7 +887,7 @@ function openSettings() {
   $("set-name").value = me ? me.name : ""; $("set-name").disabled = !me;
   $("set-share").checked = me ? me.share : false; $("set-share").disabled = !me;
   markTheme();
-  $("set-members").hidden = !(me && me.owner);
+  $("set-members").hidden = $("set-refresh").hidden = !(me && me.owner);
   if (me && me.owner) loadMembers();
   $("settings").showModal();
 }

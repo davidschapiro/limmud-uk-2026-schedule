@@ -79,7 +79,7 @@ Without the link they see a "Join the group" box where they can type the code. 1
 - The free Zero Trust plan allows 50 users; everyone who completes a login takes a seat (Zero Trust → Settings → Account → seats).
 
 ### 5. Nightly refresh
-Nothing to do if the repo's Actions are enabled. To refresh by hand: Actions → *Refresh programme* → Run workflow. Each change commits `public/data.json`, which redeploys the site.
+Nothing to do if the repo's Actions are enabled. To refresh by hand: Actions → *Refresh programme* → Run workflow (owners have a link to it in the app's Settings). Each change commits `public/data.json`, which redeploys the site.
 If the push fails with a permissions error: repo Settings → Actions → General → Workflow permissions → *Read and write*.
 
 ## Install as an app

@@ -17,7 +17,7 @@ functions/api/members.js GET the member list (owners only, shown in Settings →
 functions/api/_middleware.js + functions/_lib/access.js
                          every /api call must carry a valid Cloudflare Access login (JWT verified)
 public/extra.json        hand-maintained: weekday prayer services and real session lengths (from Limmud's Guidebook app)
-                         plus the venue map (public/map.png) with each room's position
+                         plus the venue map (public/map.png) with each room's label position (`rooms`) and tappable outline (`boxes`)
 scripts/scrape.py        downloads the programme → public/data.json (only rewrites on real changes)
                          and logs what changed → public/changes.json (shown in the "What's new" tab)
 .github/workflows/refresh-programme.yml   runs the scraper daily at 03:17 UTC, and every two hours on 27–30 December

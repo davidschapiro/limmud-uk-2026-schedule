@@ -90,7 +90,7 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 16px 80px; }
 .chipbtn[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); }
 
 .slot { margin-top: 18px; }
-.slot-h { position: sticky; top: calc(var(--hdr, 150px) - 1px); z-index: 5; background: var(--bg); padding: 6px 0; display: flex; align-items: center; gap: 10px; }
+.slot-h { position: sticky; top: calc(var(--hdr, 150px) + var(--bar, 0px) - 1px); z-index: 5; background: var(--bg); padding: 6px 0; display: flex; align-items: center; gap: 10px; }
 .slot-h time { font-family: var(--font-display); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
 .slot-h .cnt { color: var(--muted); font-size: 12px; }
 .slot-h .now { background: var(--accent); color: var(--bg); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -207,6 +207,11 @@ dialog::backdrop { background: rgb(10 12 20 / .45); }
 .mapinner { position: relative; width: 100%; }
 .mapinner.zoom { width: 240%; }
 .mapinner img { display: block; width: 100%; height: auto; cursor: pointer; }
+.filterbar { position: sticky; top: calc(var(--hdr, 150px) - 1px); z-index: 6; background: var(--bg); display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 8px 16px 6px; }
+.filterbar ~ .slot { --bar: var(--barh, 46px); }
+.filterbar::-webkit-scrollbar { display: none; }
+.filterbar .chipbtn { flex: none; }
+@media (max-width: 520px) { .filterbar { gap: 4px; } .filterbar .chipbtn { padding: 6px 8px; font-size: 12px; } }
 .roomnow { position: sticky; bottom: 8px; z-index: 6; margin-top: 10px; background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; box-shadow: 0 4px 18px rgb(10 12 20 / .22); padding: 10px 14px; display: grid; gap: 6px; }
 .roomnow b { font-family: var(--font-display); font-size: 17px; }
 .roomnow .now { background: var(--accent); color: var(--bg); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
@@ -756,9 +761,10 @@ function render() {
   if (state.onlyFriends) list = list.filter(s => friendsBy.has(s.id));
   if (hideMeals) list = list.filter(s => s.kind !== "meal");
   const nf = day.filter(s => favs.has(s.id)).length, nfr = day.filter(s => friendsBy.has(s.id)).length;
-  m.innerHTML = alert + `<div class="viewhead"><div><h2>${dayLong(date)}</h2><p>${day.length} sessions · ${new Set(day.map(s => s.time)).size} timeslots · times are UK time</p></div>
-    <div class="tools"><button class="chipbtn" type="button" id="togglemeals" aria-pressed="${!hideMeals}">Meals ${hideMeals ? "hidden" : "shown"}</button><button class="chipbtn" type="button" id="onlyfav" aria-pressed="${state.onlyFav}">★ Starred only (${nf})</button>${me && friends.length ? `<button class="chipbtn friends" type="button" id="onlyfriends" aria-pressed="${state.onlyFriends}">Friends' picks (${nfr})</button>` : ""}</div></div>
+  m.innerHTML = alert + `<div class="viewhead"><div><h2>${dayLong(date)}</h2><p>${day.length} sessions · ${new Set(day.map(s => s.time)).size} timeslots · times are UK time</p></div></div>
+    <div class="filterbar" id="filterbar"><button class="chipbtn" type="button" id="togglemeals" aria-pressed="${!hideMeals}">Meals ${hideMeals ? "hidden" : "shown"}</button><button class="chipbtn" type="button" id="onlyfav" aria-pressed="${state.onlyFav}">★ Starred only (${nf})</button>${me && friends.length ? `<button class="chipbtn friends" type="button" id="onlyfriends" aria-pressed="${state.onlyFriends}">Friends' picks (${nfr})</button>` : ""}</div>
     ${list.length ? slotsHTML(groupBySlot(list), { markClash: true }) : emptyHTML("Nothing here with these filters.")}`;
+  setHdr();
 }
 function mineChips() {
   return `<button class="chipbtn" type="button" data-mine="star" aria-pressed="${!state.mineWent}">★ Starred (${[...favs].filter(id => S[id]).length})</button><button class="chipbtn w" type="button" data-mine="went" aria-pressed="${state.mineWent}">✓ Went (${wentList().length})</button>`;
@@ -979,14 +985,14 @@ document.addEventListener("click", (e) => {
   const tm = e.target.closest("[data-tm]"); if (tm) { state.tmFilter = tm.dataset.tm; render(); return; }
   const rb = e.target.closest("[data-room]");
   if (rb) { const r = roomKey(rb.dataset.room); if (openPresenter) { setDrawer(false); openPresenter = null; } go("map-" + roomSlug(r)); return; }
-  if (e.target.id === "togglemeals") { hideMeals = !hideMeals; lsSet("limmud2026-hide-meals", hideMeals ? "1" : ""); render(); return; }
+  if (e.target.id === "togglemeals") { hideMeals = !hideMeals; lsSet("limmud2026-hide-meals", hideMeals ? "1" : ""); renderAtSlot(); return; }
   if (e.target.matches(".mapinner img")) { tapMap(e.target, e); return; }
   const jb = e.target.closest("[data-jump]"); if (jb) { const c = $("s-" + jb.dataset.jump); if (c) window.scrollTo({ top: c.getBoundingClientRect().top + scrollY - $("top").offsetHeight - 50, behavior: "smooth" }); return; }
   if (e.target.id === "mapzoom") { mapZoom = !mapZoom; render(); return; }
   const fb = e.target.closest("[data-friend]"); if (fb) { state.friendFilter = fb.dataset.friend || null; render(); return; }
   const d = e.target.closest(".desc"); if (d) { d.classList.toggle("open"); return; }
-  if (e.target.id === "onlyfav") { state.onlyFav = !state.onlyFav; render(); return; }
-  if (e.target.id === "onlyfriends") { state.onlyFriends = !state.onlyFriends; render(); return; }
+  if (e.target.id === "onlyfav") { state.onlyFav = !state.onlyFav; renderAtSlot(); return; }
+  if (e.target.id === "onlyfriends") { state.onlyFriends = !state.onlyFriends; renderAtSlot(); return; }
   if (e.target.id === "copylist") { copyList(); return; }
   if (e.target.id === "dlics") { downloadIcs(); return; }
   if (e.target.id === "alertx") { lsSet(LS_ALERT, latestAt()); render(); return; }
@@ -1005,10 +1011,23 @@ $("nowbtn").addEventListener("click", () => {
   const nk = nowSlotKey(); if (!nk) return;
   const [date, time] = nk.split(" "); const v = "day-" + date.slice(8);
   if (state.view !== v || state.q) go(v);
-  setTimeout(() => { const el = document.getElementById(`t-${date}-${time.replace(":", "")}`); if (el) window.scrollTo({ top: el.offsetTop - $("top").offsetHeight - 4, behavior: "smooth" }); }, 30);
+  setTimeout(() => { const el = document.getElementById(`t-${date}-${time.replace(":", "")}`); if (el) window.scrollTo({ top: el.offsetTop - $("top").offsetHeight - barH() - 4, behavior: "smooth" }); }, 30);
 });
 window.addEventListener("hashchange", route);
-const setHdr = () => document.documentElement.style.setProperty("--hdr", $("top").offsetHeight + "px");
+const barH = () => { const b = $("filterbar"); return b ? b.offsetHeight : 0; };
+const setHdr = () => { const st = document.documentElement.style; st.setProperty("--hdr", $("top").offsetHeight + "px"); st.setProperty("--barh", barH() + "px"); };
+// after a filter tap: stay at the timeslot you were looking at, or the next one that is still listed
+function renderAtSlot() {
+  const line = () => $("top").offsetHeight + barH() + 40;
+  const cur = [...document.querySelectorAll("#main .slot")].find(x => x.getBoundingClientRect().bottom > line());
+  const id = cur && scrollY > 0 && $("filterbar").getBoundingClientRect().top <= $("top").offsetHeight ? cur.id : null;
+  const sx = $("filterbar").scrollLeft;
+  render();
+  $("filterbar").scrollLeft = sx;
+  if (!id) return;
+  const all = [...document.querySelectorAll("#main .slot")], el = all.find(x => x.id >= id) || all[all.length - 1];
+  window.scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY - $("top").offsetHeight - barH() : 0, behavior: "instant" });
+}
 window.addEventListener("resize", setHdr);
 if (window.ResizeObserver) new ResizeObserver(setHdr).observe($("top"));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHdr);

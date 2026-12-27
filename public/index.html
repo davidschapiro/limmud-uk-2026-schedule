@@ -552,7 +552,7 @@ function goneHTML(r, withUnstar) {
 function renderWhatsNew(m) {
   const fetched = DATA.fetched ? fmtAt(DATA.fetched) : "unknown";
   let html = `<div class="viewhead"><div><h2>What's new</h2><p>Programme changes since 18 Nov, newest first · last change picked up ${esc(fetched)}</p></div></div>`;
-  if (!CHG.length) html += `<div class="empty"><p>No programme changes yet. The programme is checked every night.</p></div>`;
+  if (!CHG.length) html += `<div class="empty"><p>No programme changes yet. The programme is checked automatically.</p></div>`;
   for (const e of CHG) {
     const added = (e.added || []).filter(a => S[a.id]);
     const removed = e.removed || [];
@@ -1103,7 +1103,7 @@ async function boot() {
   for (const p of Object.values(P)) p._hay = norm(p.name);
   $("nowbtn").hidden = !DATA.sessions.some(s => s.date === londonNow().date);
   const fetched = DATA.fetched ? new Date(DATA.fetched.replace("Z", ":00Z")).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "unknown";
-  $("foot").innerHTML = `Programme from <a href="https://events.limmud.org/limmud-festival-2026/programme/" target="_blank" rel="noopener">events.limmud.org</a>, refreshed nightly (last change picked up: ${esc(fetched)}). Session titles link to the official page. Press / to search.`;
+  $("foot").innerHTML = `Programme from <a href="https://events.limmud.org/limmud-festival-2026/programme/" target="_blank" rel="noopener">events.limmud.org</a>, refreshed automatically (last change picked up: ${esc(fetched)}). Session titles link to the official page. Press / to search.`;
   setHdr(); route(); setHdr();
   if (await mePromise) { await loadFriends(); await syncWent(); lastRefresh = Date.now(); }
   // stars on sessions that disappeared are kept, so My Limmud can show them as cancelled

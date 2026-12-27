@@ -20,7 +20,8 @@ public/extra.json        hand-maintained: weekday prayer services and real sessi
                          plus the venue map (public/map.png) with each room's position
 scripts/scrape.py        downloads the programme → public/data.json (only rewrites on real changes)
                          and logs what changed → public/changes.json (shown in the "What's new" tab)
-.github/workflows/refresh-programme.yml   runs the scraper daily at 03:17 UTC
+.github/workflows/refresh-programme.yml   runs the scraper daily at 03:17 UTC, and every two hours on 27–30 December
+                         (GitHub often starts scheduled runs late)
 ```
 
 ## Setup (about 15 minutes)

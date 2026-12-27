@@ -683,10 +683,20 @@ function groupBySlot(list) {
   for (const s of list) { const k = s.date + " " + s.time; if (!cur || cur.k !== k) { cur = { k, date: s.date, time: s.time, items: [] }; out.push(cur); } cur.items.push(s); }
   return out;
 }
-function nowSlotKey() {
-  const n = londonNow(); let key = null;
-  for (const s of DATA.sessions) if (s.date === n.date && s.time <= n.time) key = s.date + " " + s.time;
-  return key;
+// The slot to look at now: the running one until its hour is up, then the next one (also tomorrow's).
+// Only regular sessions count; meals and services overlap the slots. A slot lasts 60 minutes here,
+// even if one of its sessions runs longer. null once the last slot is over.
+const SLOT_MIN = 60;
+function nowSlot() {
+  const n = londonNow(), nowMin = +n.time.slice(0, 2) * 60 + +n.time.slice(3);
+  const s = DATA.sessions.find(s => !s.kind && (s.date > n.date || (s.date === n.date && s._start + SLOT_MIN > nowMin)));
+  return s ? { date: s.date, time: s.time, k: s.date + " " + s.time, running: s.date === n.date && s._start <= nowMin } : null;
+}
+// "Now"/"Next" label on a slot; meals and services say "Now" while they are on
+function slotPill(g, ns) {
+  if (ns && ns.k === g.k) return `<span class="now">${ns.running ? "Now" : "Next"}</span>`;
+  const n = londonNow(), nowMin = +n.time.slice(0, 2) * 60 + +n.time.slice(3);
+  return g.date === n.date && g.items.every(s => s.kind) && g.items.some(s => s._start <= nowMin && s._start + s._dur > nowMin) ? '<span class="now">Now</span>' : "";
 }
 // starred sessions from earlier timeslots that are still running when this slot starts
 function runningInto(date, startMin) {
@@ -703,14 +713,14 @@ function clashLabel(c) {
   return `${c.n} starred at once${run}: pick one`;
 }
 function slotsHTML(slots, { showDayBreaks = false, markClash = false } = {}) {
-  const nk = nowSlotKey();
+  const ns = nowSlot();
   let html = "", lastDate = null;
   for (const g of slots) {
     if (showDayBreaks && g.date !== lastDate) { html += `<h3 class="daybreak">${dayLong(g.date)}</h3>`; lastDate = g.date; }
     const cl = markClash ? clashLabel(clashCount(g.date, g.time, g.items)) : "";
     const clash = cl ? `<span class="clash">${esc(cl)}</span>` : "";
     html += `<section class="slot" id="t-${g.date}-${g.time.replace(":", "")}">
-      <div class="slot-h"><time>${g.time}</time>${nk === g.k ? '<span class="now">Now</span>' : ""}<span class="cnt">${g.items.length} session${g.items.length > 1 ? "s" : ""}</span>${clash}</div>
+      <div class="slot-h"><time>${g.time}</time>${slotPill(g, ns)}<span class="cnt">${g.items.length} session${g.items.length > 1 ? "s" : ""}</span>${clash}</div>
       <div class="cards">${g.items.map(s => cardHTML(s)).join("")}</div></section>`;
   }
   return html;
@@ -1018,10 +1028,14 @@ let qTimer;
 $("q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = $("q").value.trim(); $("qclear").hidden = !state.q; render(); scrollTo(0, 0); }, 120); });
 $("qclear").addEventListener("click", () => { $("q").value = ""; state.q = ""; $("qclear").hidden = true; render(); $("q").focus(); });
 $("nowbtn").addEventListener("click", () => {
-  const nk = nowSlotKey(); if (!nk) return;
-  const [date, time] = nk.split(" "); const v = "day-" + date.slice(8);
-  if (state.view !== v || state.q) go(v);
-  setTimeout(() => { const el = document.getElementById(`t-${date}-${time.replace(":", "")}`); if (el) window.scrollTo({ top: el.offsetTop - $("top").offsetHeight - barH() - 4, behavior: "smooth" }); }, 30);
+  const ns = nowSlot(); if (!ns) { toast("No more sessions in the programme"); return; }
+  const v = "day-" + ns.date.slice(8);
+  if (state.view !== v || state.q) go(v); else rerenderKeepScroll();
+  setTimeout(() => {
+    // with a filter on, the slot itself may be hidden: take the next one that is listed
+    const id = `t-${ns.date}-${ns.time.replace(":", "")}`, el = [...document.querySelectorAll("#main .slot")].find(x => x.id >= id);
+    if (el) window.scrollTo({ top: el.offsetTop - $("top").offsetHeight - barH() - 4, behavior: "smooth" }); else toast("Nothing more today with this filter");
+  }, 60);
 });
 window.addEventListener("hashchange", route);
 const barH = () => { const b = $("filterbar"); return b ? b.offsetHeight : 0; };

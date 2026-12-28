@@ -98,5 +98,6 @@ npm run scrape       # refresh public/data.json from events.limmud.org
 ## Notes
 - Times are UK time. Sessions count as 60 minutes (most are, per the Guidebook app) unless `public/extra.json` gives a length; Limmud's website only publishes start times.
 - Stars are cached in the browser too, so the app keeps working on patchy festival Wi-Fi and syncs when back online.
+- Text size (80–160 %) is in Settings and is remembered per device.
 - Anyone can switch off "Show my stars to friends" in Settings; their stars then only sync across their own devices.
 - After the festival, the scheduled workflow keeps running daily but commits nothing once the programme stops changing. Disable it under Actions when you're done.

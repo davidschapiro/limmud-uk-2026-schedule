@@ -1,6 +1,100 @@
 {
  "entries": [
   {
+   "at": "2026-12-28T10:25Z",
+   "added": [],
+   "removed": [
+    {
+     "id": "17824",
+     "date": "2026-12-27",
+     "time": "20:15",
+     "title": "‘What about…?’: a fair challenge or a way to change the subject?",
+     "room": "Orange 12",
+     "presenters": [
+      "Josh Dubell"
+     ]
+    },
+    {
+     "id": "17312",
+     "date": "2026-12-28",
+     "time": "17:45",
+     "title": "Dialogue in motion",
+     "room": "Yellow 24",
+     "presenters": [
+      "Lilach Nofar Weiss"
+     ]
+    },
+    {
+     "id": "17941",
+     "date": "2026-12-29",
+     "time": "10:15",
+     "title": "Reframing Esther in the history of institutional abuse",
+     "room": "Orange 10",
+     "presenters": [
+      "Anna Gerrard"
+     ]
+    },
+    {
+     "id": "17360",
+     "date": "2026-12-29",
+     "time": "11:30",
+     "title": "From Burning Man to Birmingham: lessons in community building",
+     "room": "Red 8",
+     "presenters": [
+      "Nicole Jacobus"
+     ]
+    },
+    {
+     "id": "17942",
+     "date": "2026-12-29",
+     "time": "16:30",
+     "title": "West Shire Story: scratch musical and discussion",
+     "room": "Yellow 24",
+     "presenters": [
+      "Anna Gerrard"
+     ]
+    }
+   ],
+   "changed": [
+    {
+     "id": "17240",
+     "date": "2026-12-28",
+     "time": "09:00",
+     "title": "Ask a Palestinian-Israeli",
+     "room": "Orange 13",
+     "changes": {
+      "title": [
+       "Ask a Palestinian and an Israeli",
+       "Ask a Palestinian-Israeli"
+      ],
+      "presenters": [
+       [
+        "Ahmad Asaly",
+        "Lilach Nofar Weiss"
+       ],
+       [
+        "Ahmad Asaly"
+       ]
+      ],
+      "desc": true
+     }
+    },
+    {
+     "id": "17899",
+     "date": "2026-12-29",
+     "time": "19:00",
+     "title": "Poems to boost our mood",
+     "room": "Orange 12",
+     "changes": {
+      "room": [
+       "Red 5",
+       "Orange 12"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "at": "2026-12-27T09:14Z",
    "added": [],
    "removed": [

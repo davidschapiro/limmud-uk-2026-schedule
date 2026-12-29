@@ -750,7 +750,7 @@ function renderTabs() {
   for (const id of favs) { const s = S[id]; if (s) counts[s.date] = (counts[s.date] || 0) + 1; }
   let html = "";
   html += `<button class="tab" role="tab" type="button" data-view="map" aria-selected="${(state.view === "map" || state.view.startsWith("map-")) && !state.q}"><b>Map</b><small>rooms</small></button>`;
-  for (const d of DAYS) {
+  for (const d of [...DAYS].reverse()) {   // newest day first, so past days don't push today off a phone screen
     const v = "day-" + d.date.slice(8);
     html += `<button class="tab" role="tab" type="button" data-view="${v}" aria-selected="${state.view === v && !state.q}"><b>${dayShort(d.date).wd} ${d.date.slice(8)}</b><small>${counts[d.date] ? `<span class="favct">★ ${counts[d.date]}</span>` : "Dec"}</small></button>`;
   }
